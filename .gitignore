@@ -1,0 +1,11 @@
+# cache
+__pycache__/
+
+# generated videos
+generated_videos/
+
+# env file
+.env
+
+# venv environment
+venv/
