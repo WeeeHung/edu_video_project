@@ -6,7 +6,8 @@ from timing import build_ass, build_timeline, ensure_caption_chunks
 class TimingTestCase(unittest.TestCase):
     def test_ensure_caption_chunks_rebalances_long_chunks(self) -> None:
         chunks = ensure_caption_chunks(["This is a longer chunk for viral captions"], narration="")
-        self.assertEqual(chunks, ["This is a", "longer chunk for", "viral captions"])
+        self.assertEqual(chunks, ["This is a longer", "chunk for viral captions"])
+        self.assertTrue(all(len(chunk.split()) <= 4 for chunk in chunks))
 
     def test_build_timeline_uses_word_level_transcript_alignment(self) -> None:
         scene_payload = {
