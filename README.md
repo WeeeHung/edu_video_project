@@ -83,6 +83,7 @@ Default model config:
 - Script generation: `gpt-4.1-mini`
 - Image generation: `gpt-image-1`
 - Audio generation: `gpt-4o-mini-tts`
+- Word-level transcription: `whisper-1` with `verbose_json` word timestamps
 
 You can change these in `.env`.
 
@@ -119,6 +120,7 @@ Optional stitched outputs can also be created in the same folder:
 - `transcript_verbose.json`
 - `timing_manifest.json`
 - `captions.srt`
+- `captions.ass`
 - `final_video.mp4`
 - `final_video_captioned.mp4`
 
@@ -163,6 +165,13 @@ python3 stitch_video.py --slug apple --transition-duration 1.0
 ```
 
 The stitcher prefers `transcript_verbose.json` word timestamps when available, and otherwise falls back to inferred timings from the scene narration. It also adds crossfades between scenes so the final video does not feel like a hard-cut slideshow.
+
+When word timestamps are present, the caption pipeline now:
+
+- keeps timing data for each spoken word in `timing_manifest.json`
+- auto-splits long subtitle lines into short 1 to 4 word chunks for Shorts/TikTok pacing
+- writes both `captions.srt` for compatibility and `captions.ass` for highlight-ready styling
+- burns captions from the ASS track so the currently spoken word is highlighted on screen
 
 ## Small Smoke Batch
 

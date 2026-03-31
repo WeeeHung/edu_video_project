@@ -1,4 +1,4 @@
-"""Shared helpers for subtitle chunking and timing."""
+"""Shared helpers for subtitle chunking, timing, and highlighted caption rendering."""
 
 from __future__ import annotations
 
@@ -7,6 +7,10 @@ import shutil
 import subprocess
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+
+
+CAPTION_MAX_WORDS = 4
+ASS_STYLE_NAME = "Caption"
 
 
 def normalize_whitespace(text: str) -> str:
@@ -31,31 +35,80 @@ def split_sentences(text: str) -> List[str]:
     return [part.strip() for part in parts if part.strip()]
 
 
+def split_display_words(text: str) -> List[str]:
+    cleaned = normalize_whitespace(text)
+    if not cleaned:
+        return []
+    return [part for part in cleaned.split(" ") if part]
+
+
+def _rebalance_word_groups(words: List[str], max_words: int = CAPTION_MAX_WORDS) -> List[str]:
+    if not words:
+        return []
+    chunk_count = max(1, (len(words) + max_words - 1) // max_words)
+    base_size = len(words) // chunk_count
+    remainder = len(words) % chunk_count
+    chunks: List[str] = []
+    cursor = 0
+    for index in range(chunk_count):
+        chunk_size = base_size + (1 if index < remainder else 0)
+        chunk_words = words[cursor : cursor + chunk_size]
+        if chunk_words:
+            chunks.append(" ".join(chunk_words))
+        cursor += chunk_size
+    return chunks
+
+
+def _split_chunk_for_display(text: str) -> List[str]:
+    words = split_display_words(text)
+    if not words:
+        return []
+    return _rebalance_word_groups(words)
+
+
 def ensure_caption_chunks(raw_chunks: Any, narration: str) -> List[str]:
     narration = normalize_whitespace(narration)
+    source_chunks: List[str] = []
     if isinstance(raw_chunks, list):
-        cleaned_chunks = [normalize_whitespace(str(chunk)) for chunk in raw_chunks if normalize_whitespace(str(chunk))]
-        if cleaned_chunks:
-            return cleaned_chunks
-    return split_sentences(narration) or [narration]
+        source_chunks = [normalize_whitespace(str(chunk)) for chunk in raw_chunks if normalize_whitespace(str(chunk))]
+    if not source_chunks:
+        source_chunks = split_sentences(narration) or [narration]
+
+    caption_chunks: List[str] = []
+    for chunk in source_chunks:
+        caption_chunks.extend(_split_chunk_for_display(chunk))
+    return caption_chunks or [narration]
 
 
-def _normalized_transcript_words(transcript_words: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    normalized_words: List[Dict[str, Any]] = []
+def _expanded_transcript_tokens(transcript_words: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    expanded_tokens: List[Dict[str, Any]] = []
     for entry in transcript_words:
-        raw_word = str(entry.get("word", ""))
+        raw_word = normalize_whitespace(str(entry.get("word", "")))
         tokens = extract_tokens(raw_word)
         if not tokens:
             continue
-        normalized_words.append(
-            {
-                "token": tokens[0],
-                "start": float(entry["start"]),
-                "end": float(entry["end"]),
-                "word": raw_word,
-            }
-        )
-    return normalized_words
+        start_seconds = float(entry["start"])
+        end_seconds = float(entry["end"])
+        for token in tokens:
+            expanded_tokens.append(
+                {
+                    "token": token,
+                    "start": start_seconds,
+                    "end": end_seconds,
+                    "word": raw_word,
+                }
+            )
+    return expanded_tokens
+
+
+def _caption_word_entries(text: str) -> List[Dict[str, Any]]:
+    entries: List[Dict[str, Any]] = []
+    for display_word in split_display_words(text):
+        tokens = extract_tokens(display_word)
+        if not tokens:
+            continue
+        entries.append({"text": display_word, "tokens": tokens})
+    return entries
 
 
 def _find_token_span(
@@ -73,6 +126,85 @@ def _find_token_span(
     return None
 
 
+def _align_caption_words(
+    chunk: str,
+    transcript_tokens: List[Dict[str, Any]],
+    transcript_cursor: int,
+) -> Optional[Dict[str, Any]]:
+    word_entries = _caption_word_entries(chunk)
+    target_tokens = [token for word in word_entries for token in word["tokens"]]
+    span = _find_token_span(transcript_tokens, target_tokens, transcript_cursor)
+    if span is None:
+        return None
+
+    start_index, end_index = span
+    token_cursor = start_index
+    aligned_words: List[Dict[str, Any]] = []
+    for word_entry in word_entries:
+        token_count = len(word_entry["tokens"])
+        word_tokens = transcript_tokens[token_cursor : token_cursor + token_count]
+        aligned_words.append(
+            {
+                "text": word_entry["text"],
+                "start_seconds": round(float(word_tokens[0]["start"]), 3),
+                "end_seconds": round(float(word_tokens[-1]["end"]), 3),
+            }
+        )
+        token_cursor += token_count
+
+    return {
+        "text": chunk,
+        "start_seconds": round(float(transcript_tokens[start_index]["start"]), 3),
+        "end_seconds": round(float(transcript_tokens[end_index - 1]["end"]), 3),
+        "words": aligned_words,
+        "transcript_end_index": end_index,
+    }
+
+
+def _word_weight(text: str) -> int:
+    tokens = extract_tokens(text)
+    if tokens:
+        return max(1, sum(len(token) for token in tokens))
+    return max(1, len(normalize_whitespace(text)))
+
+
+def _build_heuristic_word_timings(chunk: str, chunk_start: float, chunk_end: float) -> List[Dict[str, Any]]:
+    word_entries = _caption_word_entries(chunk)
+    if not word_entries:
+        return []
+
+    durations = allocate_durations(
+        chunk_end - chunk_start,
+        [_word_weight(word_entry["text"]) for word_entry in word_entries],
+        minimum_seconds=0.0,
+    )
+
+    current_time = chunk_start
+    words: List[Dict[str, Any]] = []
+    for index, word_entry in enumerate(word_entries):
+        word_end = chunk_end if index == len(word_entries) - 1 else current_time + durations[index]
+        words.append(
+            {
+                "text": word_entry["text"],
+                "start_seconds": round(current_time, 3),
+                "end_seconds": round(word_end, 3),
+            }
+        )
+        current_time = word_end
+    return words
+
+
+def _extend_last_caption_to_audio_duration(captions: List[Dict[str, Any]], timeline_scenes: List[Dict[str, Any]], audio_duration: float) -> None:
+    if not captions or not timeline_scenes:
+        return
+    rounded_audio_duration = round(audio_duration, 3)
+    captions[-1]["end_seconds"] = rounded_audio_duration
+    if captions[-1].get("words"):
+        captions[-1]["words"][-1]["end_seconds"] = rounded_audio_duration
+    timeline_scenes[-1]["end_seconds"] = rounded_audio_duration
+    timeline_scenes[-1]["duration_seconds"] = round(rounded_audio_duration - timeline_scenes[-1]["start_seconds"], 3)
+
+
 def _build_timeline_from_transcript(
     scene_payload: Dict[str, Any],
     audio_duration: float,
@@ -82,8 +214,8 @@ def _build_timeline_from_transcript(
     if not isinstance(transcript_words, list) or not transcript_words:
         return None
 
-    normalized_words = _normalized_transcript_words(transcript_words)
-    if not normalized_words:
+    transcript_tokens = _expanded_transcript_tokens(transcript_words)
+    if not transcript_tokens:
         return None
 
     timeline_scenes: List[Dict[str, Any]] = []
@@ -92,19 +224,16 @@ def _build_timeline_from_transcript(
     current_scene_start = 0.0
 
     for scene in scene_payload["scenes"]:
+        caption_chunks = ensure_caption_chunks(scene.get("caption_chunks"), scene["narration"])
         scene_captions: List[Dict[str, Any]] = []
-        for chunk in ensure_caption_chunks(scene.get("caption_chunks"), scene["narration"]):
-            target_tokens = extract_tokens(chunk)
-            span = _find_token_span(normalized_words, target_tokens, transcript_cursor)
-            if span is None:
+        for chunk in caption_chunks:
+            aligned_caption = _align_caption_words(chunk, transcript_tokens, transcript_cursor)
+            if aligned_caption is None:
                 return None
-            start_index, end_index = span
-            transcript_cursor = end_index
+            transcript_cursor = aligned_caption.pop("transcript_end_index")
             caption_entry = {
                 "index": len(captions) + 1,
-                "text": chunk,
-                "start_seconds": round(float(normalized_words[start_index]["start"]), 3),
-                "end_seconds": round(float(normalized_words[end_index - 1]["end"]), 3),
+                **aligned_caption,
             }
             captions.append(caption_entry)
             scene_captions.append(caption_entry)
@@ -119,7 +248,7 @@ def _build_timeline_from_transcript(
                 "title": scene["title"],
                 "filename": scene["filename"],
                 "narration": scene["narration"],
-                "caption_chunks": ensure_caption_chunks(scene.get("caption_chunks"), scene["narration"]),
+                "caption_chunks": caption_chunks,
                 "start_seconds": round(current_scene_start, 3),
                 "end_seconds": round(scene_end, 3),
                 "duration_seconds": round(scene_end - current_scene_start, 3),
@@ -128,11 +257,7 @@ def _build_timeline_from_transcript(
         )
         current_scene_start = scene_end
 
-    if timeline_scenes:
-        timeline_scenes[-1]["end_seconds"] = round(audio_duration, 3)
-        timeline_scenes[-1]["duration_seconds"] = round(audio_duration - timeline_scenes[-1]["start_seconds"], 3)
-        captions[-1]["end_seconds"] = round(audio_duration, 3)
-
+    _extend_last_caption_to_audio_duration(captions, timeline_scenes, audio_duration)
     return {
         "audio_duration_seconds": round(audio_duration, 3),
         "scene_count": len(timeline_scenes),
@@ -168,6 +293,7 @@ def _build_timeline_heuristic(scene_payload: Dict[str, Any], audio_duration: flo
                 "text": chunk,
                 "start_seconds": round(chunk_start, 3),
                 "end_seconds": round(chunk_end, 3),
+                "words": _build_heuristic_word_timings(chunk, chunk_start, chunk_end),
             }
             captions.append(caption_entry)
             timeline_captions.append(caption_entry)
@@ -188,6 +314,7 @@ def _build_timeline_heuristic(scene_payload: Dict[str, Any], audio_duration: flo
         )
         current_time = scene_end
 
+    _extend_last_caption_to_audio_duration(captions, timeline_scenes, audio_duration)
     return {
         "audio_duration_seconds": round(audio_duration, 3),
         "scene_count": len(timeline_scenes),
@@ -203,6 +330,14 @@ def format_srt_timestamp(seconds: float) -> str:
     minutes, remainder = divmod(remainder, 60_000)
     secs, millis = divmod(remainder, 1000)
     return f"{hours:02d}:{minutes:02d}:{secs:02d},{millis:03d}"
+
+
+def format_ass_timestamp(seconds: float) -> str:
+    centiseconds = max(0, round(seconds * 100))
+    hours, remainder = divmod(centiseconds, 360_000)
+    minutes, remainder = divmod(remainder, 6_000)
+    secs, centis = divmod(remainder, 100)
+    return f"{hours}:{minutes:02d}:{secs:02d}.{centis:02d}"
 
 
 def ffprobe_duration(audio_path: Path) -> float:
@@ -267,3 +402,63 @@ def build_srt(captions: List[Dict[str, Any]]) -> str:
             )
         )
     return "\n\n".join(blocks) + "\n"
+
+
+def _escape_ass_text(text: str) -> str:
+    return text.replace("\\", r"\\").replace("{", r"\{").replace("}", r"\}")
+
+
+def _build_highlight_text(words: List[Dict[str, Any]], active_index: int) -> str:
+    rendered_words: List[str] = []
+    for index, word in enumerate(words):
+        escaped_word = _escape_ass_text(str(word["text"]))
+        if index == active_index:
+            rendered_words.append(r"{\c&H0000FFFF&\b1}" + escaped_word + r"{\r}")
+        else:
+            rendered_words.append(escaped_word)
+    return " ".join(rendered_words)
+
+
+def build_ass(captions: List[Dict[str, Any]], play_res_x: int = 1024, play_res_y: int = 1024) -> str:
+    header = "\n".join(
+        [
+            "[Script Info]",
+            "ScriptType: v4.00+",
+            f"PlayResX: {play_res_x}",
+            f"PlayResY: {play_res_y}",
+            "WrapStyle: 2",
+            "ScaledBorderAndShadow: yes",
+            "",
+            "[V4+ Styles]",
+            "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
+            "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, "
+            "MarginR, MarginV, Encoding",
+            f"Style: {ASS_STYLE_NAME},Arial,58,&H00FFFFFF,&H00808080,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,0,2,70,70,110,1",
+            "",
+            "[Events]",
+            "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+        ]
+    )
+
+    events: List[str] = []
+    for caption in captions:
+        words = caption.get("words") or _build_heuristic_word_timings(
+            caption["text"],
+            float(caption["start_seconds"]),
+            float(caption["end_seconds"]),
+        )
+        for index, word in enumerate(words):
+            start_seconds = float(word["start_seconds"])
+            next_start = float(words[index + 1]["start_seconds"]) if index < len(words) - 1 else float(caption["end_seconds"])
+            end_seconds = max(float(word["end_seconds"]), next_start)
+            if end_seconds <= start_seconds:
+                end_seconds = start_seconds + 0.05
+            events.append(
+                "Dialogue: 0,"
+                f"{format_ass_timestamp(start_seconds)},"
+                f"{format_ass_timestamp(end_seconds)},"
+                f"{ASS_STYLE_NAME},,0,0,0,,"
+                f"{_build_highlight_text(words, index)}"
+            )
+
+    return header + ("\n" + "\n".join(events) if events else "") + "\n"

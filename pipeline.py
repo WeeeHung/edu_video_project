@@ -16,7 +16,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 from prompts import build_image_prompt, build_research_prompt, build_scene_prompt, build_script_prompt, build_tts_instructions
-from timing import build_srt, build_timeline, ensure_caption_chunks, ffprobe_duration
+from timing import build_ass, build_srt, build_timeline, ensure_caption_chunks, ffprobe_duration
 from utils import (
     approx_tokens,
     collect_existing_scene_images,
@@ -203,6 +203,7 @@ class EduVideoPipeline:
         transcript_path = topic_dir / "transcript_verbose.json"
         timing_manifest_path = topic_dir / "timing_manifest.json"
         captions_path = topic_dir / "captions.srt"
+        ass_captions_path = topic_dir / "captions.ass"
 
         metadata = self._load_or_initialize_metadata(topic, metadata_path)
         metadata["run"]["updated_at"] = utc_timestamp()
@@ -250,6 +251,7 @@ class EduVideoPipeline:
                 audio_path,
                 timing_manifest_path,
                 captions_path,
+                ass_captions_path,
                 transcript_payload,
             )
             self._run_qa(topic_dir, scene_payload, metadata, metadata_path, audio_path)
@@ -486,7 +488,9 @@ class EduVideoPipeline:
         force: bool,
     ) -> Dict[str, Any]:
         if resume and not force and transcript_path.exists() and metadata["status"]["transcription"] == "complete":
-            return load_json(transcript_path)
+            cached_payload = load_json(transcript_path)
+            if self._has_word_timestamps(cached_payload):
+                return cached_payload
 
         narration = flatten_script_for_tts(script_payload)
         with audio_path.open("rb") as audio_file:
@@ -505,6 +509,12 @@ class EduVideoPipeline:
         else:
             payload = json.loads(str(response))
 
+        if not self._has_word_timestamps(payload):
+            raise ValueError(
+                f"Transcription model `{self.config.transcription_model}` did not return word timestamps. "
+                "Configure EDU_TRANSCRIPTION_MODEL to a verbose_json-compatible OpenAI STT model with word timestamps."
+            )
+
         save_json(transcript_path, payload)
         metadata["status"]["transcription"] = "complete"
         metadata["artifacts"]["transcript_path"] = str(transcript_path)
@@ -519,6 +529,7 @@ class EduVideoPipeline:
         audio_path: Path,
         timing_manifest_path: Path,
         captions_path: Path,
+        ass_captions_path: Path,
         transcript_payload: Optional[Dict[str, Any]],
     ) -> None:
         if not audio_path.exists():
@@ -528,9 +539,11 @@ class EduVideoPipeline:
         timeline = build_timeline(scene_payload, audio_duration, transcript_payload=transcript_payload)
         save_json(timing_manifest_path, timeline)
         save_text(captions_path, build_srt(timeline["captions"]))
+        save_text(ass_captions_path, build_ass(timeline["captions"]))
         metadata["status"]["timing"] = "complete"
         metadata["artifacts"]["timing_manifest_path"] = str(timing_manifest_path)
         metadata["artifacts"]["captions_path"] = str(captions_path)
+        metadata["artifacts"]["ass_captions_path"] = str(ass_captions_path)
         save_json(metadata_path, metadata)
 
     def _text_completion(self, prompt: str, *, operation_name: str) -> Any:
@@ -593,6 +606,11 @@ class EduVideoPipeline:
         if output_text:
             return output_text
         return str(response)
+
+    @staticmethod
+    def _has_word_timestamps(payload: Dict[str, Any]) -> bool:
+        words = payload.get("words")
+        return isinstance(words, list) and bool(words)
 
     def _capture_text_usage(self, metadata: Dict[str, Any], response: Any, *, stage_name: str) -> None:
         usage = getattr(response, "usage", None)

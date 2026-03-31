@@ -6,11 +6,10 @@ import argparse
 import json
 import shutil
 import subprocess
-import tempfile
 from pathlib import Path
 from typing import Any, Dict, List
 
-from timing import build_srt, build_timeline, ffprobe_duration
+from timing import build_ass, build_srt, build_timeline, ffprobe_duration
 from utils import save_json, save_text
 
 
@@ -95,27 +94,24 @@ def run_ffmpeg(
     subprocess.run(command, check=True)
 
 
-def burn_captions(base_video_path: Path, captions_path: Path, output_path: Path) -> None:
+def burn_captions(base_video_path: Path, ass_captions_path: Path, output_path: Path) -> None:
     if shutil.which("ffmpeg") is None:
         raise RuntimeError("ffmpeg is required but was not found on PATH.")
 
-    with tempfile.TemporaryDirectory() as temp_dir:
-        temp_captions_path = Path(temp_dir) / "captions.srt"
-        temp_captions_path.write_text(captions_path.read_text(encoding="utf-8"), encoding="utf-8")
-        subprocess.run(
-            [
-                "ffmpeg",
-                "-y",
-                "-i",
-                str(base_video_path),
-                "-vf",
-                f"subtitles={temp_captions_path}",
-                "-c:a",
-                "copy",
-                str(output_path),
-            ],
-            check=True,
-        )
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-i",
+            str(base_video_path),
+            "-vf",
+            f"ass={ass_captions_path}",
+            "-c:a",
+            "copy",
+            str(output_path),
+        ],
+        check=True,
+    )
 
 
 def resolve_topic_dir(*, slug: str | None, topic_dir: str | None) -> Path:
@@ -155,6 +151,7 @@ def main() -> None:
     transcript_path = topic_dir / "transcript_verbose.json"
     timeline_path = topic_dir / "timing_manifest.json"
     captions_path = topic_dir / "captions.srt"
+    ass_captions_path = topic_dir / "captions.ass"
     output_path = topic_dir / args.output_name
 
     if not scene_manifest_path.exists():
@@ -169,6 +166,7 @@ def main() -> None:
 
     save_json(timeline_path, timeline)
     save_text(captions_path, build_srt(timeline["captions"]))
+    save_text(ass_captions_path, build_ass(timeline["captions"], play_res_x=VIDEO_SIZE, play_res_y=VIDEO_SIZE))
     run_ffmpeg(
         topic_dir,
         timeline,
@@ -183,12 +181,13 @@ def main() -> None:
         "alignment_source": timeline.get("alignment_source"),
         "timing_manifest_path": str(timeline_path),
         "captions_path": str(captions_path),
+        "ass_captions_path": str(ass_captions_path),
         "video_path": str(output_path),
     }
 
     if args.burn_captions:
         burned_output_path = output_path.with_name(f"{output_path.stem}_captioned{output_path.suffix}")
-        burn_captions(output_path, captions_path, burned_output_path)
+        burn_captions(output_path, ass_captions_path, burned_output_path)
         result["captioned_video_path"] = str(burned_output_path)
 
     print(json.dumps(result, indent=2))
