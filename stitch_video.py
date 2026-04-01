@@ -1,4 +1,4 @@
-"""Create timestamps, captions, and a stitched video for a topic."""
+"""Create timestamps, captions, and a stitched captioned video for a topic."""
 
 from __future__ import annotations
 
@@ -98,6 +98,11 @@ def burn_captions(base_video_path: Path, ass_captions_path: Path, output_path: P
     if shutil.which("ffmpeg") is None:
         raise RuntimeError("ffmpeg is required but was not found on PATH.")
 
+    fonts_dir = (PROJECT_ROOT / "assets" / "fonts").resolve()
+    ass_filter = f"ass={ass_captions_path}"
+    if fonts_dir.exists():
+        ass_filter += f":fontsdir={fonts_dir}"
+
     subprocess.run(
         [
             "ffmpeg",
@@ -105,7 +110,7 @@ def burn_captions(base_video_path: Path, ass_captions_path: Path, output_path: P
             "-i",
             str(base_video_path),
             "-vf",
-            f"ass={ass_captions_path}",
+            ass_filter,
             "-c:a",
             "copy",
             str(output_path),
@@ -118,24 +123,28 @@ def resolve_topic_dir(*, slug: str | None, topic_dir: str | None) -> Path:
     if topic_dir:
         return Path(topic_dir).expanduser().resolve()
     if slug:
-        return (PROJECT_ROOT / "generated_videos" / slug).resolve()
+        output_root = (PROJECT_ROOT / "generated_videos").resolve()
+        preferred_matches = sorted(path for path in output_root.glob(f"*-{slug}") if path.is_dir())
+        if len(preferred_matches) == 1:
+            return preferred_matches[0]
+        if len(preferred_matches) > 1:
+            raise ValueError(f"Multiple topic directories matched slug `{slug}`.")
+        legacy_dir = output_root / slug
+        if legacy_dir.exists():
+            return legacy_dir
+        return (output_root / slug).resolve()
     raise ValueError("Provide either --slug or --topic-dir.")
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Create captions and a stitched video for one topic.")
-    parser.add_argument("--slug", type=str, default=None, help="Topic slug under generated_videos/.")
+    parser = argparse.ArgumentParser(description="Create captions and a stitched captioned video for one topic.")
+    parser.add_argument("--slug", type=str, default=None, help="Topic slug under generated_videos/<topic-id>-<slug>/.")
     parser.add_argument("--topic-dir", type=str, default=None, help="Explicit path to a topic output directory.")
     parser.add_argument(
         "--output-name",
         type=str,
-        default="final_video.mp4",
-        help="Filename for the stitched MP4 inside the topic directory.",
-    )
-    parser.add_argument(
-        "--burn-captions",
-        action="store_true",
-        help="Also render a second MP4 with captions burned into the video.",
+        default="final_video_captioned.mp4",
+        help="Filename for the stitched captioned MP4 inside the topic directory.",
     )
     parser.add_argument(
         "--transition-duration",
@@ -163,17 +172,27 @@ def main() -> None:
     transcript_payload = load_json(transcript_path) if transcript_path.exists() else None
     audio_duration = ffprobe_duration(audio_path)
     timeline = build_timeline(scene_payload, audio_duration, transcript_payload=transcript_payload)
+    if transcript_payload and timeline.get("alignment_source") != "transcript_locked":
+        raise ValueError(
+            "Transcript-locked caption timing could not be created from transcript words."
+        )
 
     save_json(timeline_path, timeline)
     save_text(captions_path, build_srt(timeline["captions"]))
     save_text(ass_captions_path, build_ass(timeline["captions"], play_res_x=VIDEO_SIZE, play_res_y=VIDEO_SIZE))
-    run_ffmpeg(
-        topic_dir,
-        timeline,
-        audio_path,
-        output_path,
-        transition_duration=max(0.1, args.transition_duration),
-    )
+    temp_output_path = output_path.with_name(f"{output_path.stem}.tmp_uncaptioned{output_path.suffix}")
+    try:
+        run_ffmpeg(
+            topic_dir,
+            timeline,
+            audio_path,
+            temp_output_path,
+            transition_duration=max(0.1, args.transition_duration),
+        )
+        burn_captions(temp_output_path, ass_captions_path, output_path)
+    finally:
+        if temp_output_path.exists():
+            temp_output_path.unlink()
 
     result: Dict[str, Any] = {
         "topic_dir": str(topic_dir),
@@ -184,11 +203,6 @@ def main() -> None:
         "ass_captions_path": str(ass_captions_path),
         "video_path": str(output_path),
     }
-
-    if args.burn_captions:
-        burned_output_path = output_path.with_name(f"{output_path.stem}_captioned{output_path.suffix}")
-        burn_captions(output_path, ass_captions_path, burned_output_path)
-        result["captioned_video_path"] = str(burned_output_path)
 
     print(json.dumps(result, indent=2))
 

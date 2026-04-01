@@ -7,16 +7,25 @@ from textwrap import dedent
 from typing import Any, Dict
 
 
+DIGITAL_PAINTING_STYLE = (
+    "soft painterly illustration, stylized digital painting, pastel color palette with warm–cool contrast, "
+    "smooth gradient skies, expressive brush strokes, semi-abstract shapes, minimal fine detail, "
+    "atmospheric lighting, cinematic composition, soft glow and light bloom, slightly exaggerated colors, "
+    "dreamy and calm mood, matte texture, subtle grain, modern illustration style, wide landscape framing, "
+    "high color harmony, gentle shadows, clean silhouettes"
+)
+
+
 BASE_SCRIPT_RULES = dedent(
     """
     You create short educational video assets about topics that affect people's lives
     but are rarely explained clearly.
 
     Style rules:
-    - Factual, concise, and easy to follow.
-    - Use plain English at roughly an ELI5 + 5 Whys level.
+    - Factual, engaging, concise, and easy to follow.
+    - Use plain English.
     - Never use hype, filler, or clickbait beyond the opening hook.
-    - Keep the script useful for a 60-90 second narration.
+    - Keep the script useful for a 90 second narration.
     - Prefer concrete mechanisms, tradeoffs, and consequences over trivia.
     - If a fact is uncertain or debated, mention the uncertainty briefly.
     """
@@ -33,15 +42,15 @@ SCRIPT_JSON_SPEC = {
     },
     "script": {
         "hook": "1 to 2 short lines.",
-        "explanation": "A compact section that explains the topic plainly.",
-        "five_whys_analysis": ["Exactly 5 bullets, one for each why."],
-        "insight_takeaway": "A strong concluding takeaway.",
+        "main_point": "One clear central point or lesson for the whole video.",
+        "explanation": "A compact section that explains the topic plainly and supports the main point.",
+        "insight_takeaway": "A strong concluding takeaway that reinforces the main point.",
     },
 }
 
 
 SCENE_JSON_SPEC = {
-    "style_preamble": "Appealing cinematic oil painting, rich lighting, expressive brushwork, clear focal point, story-driven composition.",
+    "style_preamble": DIGITAL_PAINTING_STYLE,
     "scenes": [
         {
             "scene_number": 1,
@@ -58,31 +67,40 @@ SCENE_JSON_SPEC = {
 RESEARCH_PROMPTS: Dict[str, str] = {
     "company_history": dedent(
         """
-        Focus on how the company became important in ordinary life. Start with background of founding members.
-        Prioritize the founding problem, the business model, the turning point,
-        the mechanism behind its advantage, and the downstream effects on people,
-        workers, markets, or technology.
+        Go beyond basic facts: Explain how the company fundamentally changed markets, behavior, or culture. 
+        Dive deeper into the founding members and their context, but emphasize the strategic choices, innovations, 
+        and mechanisms behind their advantage. Explore downstream effects on workers, customers, competitors, 
+        and global industries. Highlight lessons and patterns that can inform modern entrepreneurship 
+        or everyday decisions.
         """
     ).strip(),
+    
     "historical_event": dedent(
         """
-        Focus on cause and effect. Prioritize what changed before the event,
-        what triggered it, why it escalated, what institutions or technologies
-        shaped the outcome, and how that still affects modern life.
+        Go deeper than the timeline: Explain how and why the event unfolded, including hidden pressures, 
+        conflicting incentives, and overlooked causes. Describe escalation dynamics, institutional or 
+        technological influences, and human behavior factors. Show how the event's outcomes shaped modern systems, 
+        policies, or societal norms, and highlight lessons applicable to present-day life.
         """
     ).strip(),
+    
     "artwork_history": dedent(
         """
-        Focus on why the artwork mattered beyond aesthetics. Prioritize the
-        social context, artist intent, patronage or institutions, technique or
-        symbolism, and why the work still shapes visual culture today.
+        Explain why the artwork mattered beyond aesthetics. Include social, political, or cultural context, 
+        artist intent, patronage, and symbolic layers. Analyze technique, style, and innovation, and how it 
+        influenced subsequent art or visual culture. Show what modern audiences or creators can learn from it. 
+        Include insights that make the work meaningful to non-art specialists.
         """
     ).strip(),
+    
     "tech_concept": dedent(
         """
-        Focus on the hidden system people rely on without understanding.
-        Prioritize what problem the technology solves, the core mechanism,
-        the tradeoffs, why it spread, and where it shows up in everyday life.
+        Focus on the hidden mechanisms, origin story, and real-world impact. Explain when and why the
+        technology emerged, who invented it or made major contributions to it, what problem it solves,
+        the underlying principles, tradeoffs, and why it became widespread. Include examples of subtle
+        ways people interact with it daily without realizing. Highlight risks, failure points, and
+        lessons for critical thinking or productivity. Aim to turn abstract concepts into actionable
+        understanding.
         """
     ).strip(),
 }
@@ -91,9 +109,11 @@ RESEARCH_PROMPTS: Dict[str, str] = {
 AGGREGATOR_PROMPTS: Dict[str, str] = {
     "company_history": dedent(
         """
-        Aggregate the topic into a story about incentives, power, scale, and
-        everyday consequences. Make the takeaway feel relevant to a person who
-        uses products or services but never studied the company's history.
+        In the first 15 seconds, focus on the founding story, the founders, and
+        the original context that shaped the company. After that, aggregate the
+        topic into a story about incentives, power, scale, and everyday
+        consequences. Make the takeaway feel relevant to a person who uses
+        products or services but never studied the company's history.
         """
     ).strip(),
     "historical_event": dedent(
@@ -112,9 +132,12 @@ AGGREGATOR_PROMPTS: Dict[str, str] = {
     ).strip(),
     "tech_concept": dedent(
         """
-        Aggregate the topic into a story about invisible infrastructure. The
-        takeaway should explain how the concept shapes convenience, risk,
-        decision-making, or modern dependence.
+        In the first 30 seconds, focus on the history of the technology: when
+        it emerged, who invented it or drove major breakthroughs, and what
+        problem those people were trying to solve. After that, aggregate the
+        topic into a story about invisible infrastructure. The takeaway should
+        explain how the concept shapes convenience, risk, decision-making, or
+        modern dependence.
         """
     ).strip(),
 }
@@ -151,6 +174,12 @@ def build_research_prompt(topic: Dict[str, Any]) -> str:
         "causal_chain": ["string"],
         "life_impact": ["string"],
         "uncertainty_notes": ["string"],
+        "sources": [
+            {
+                "title": "string",
+                "url": "string",
+            }
+        ],
     }
     return dedent(
         f"""
@@ -170,6 +199,10 @@ def build_research_prompt(topic: Dict[str, Any]) -> str:
         - Use 3 to 5 `causal_chain` bullets.
         - Use 2 to 4 `life_impact` bullets.
         - Keep each bullet short, factual, and non-redundant.
+        - Use current web results when available rather than relying only on prior model knowledge.
+        - Only include claims you can support from reliable sources.
+        - Add 3 to 8 high-signal entries in `sources` with direct URLs.
+        - Prefer official, primary, or strong secondary sources over low-quality summaries.
         """
     ).strip()
 
@@ -194,10 +227,11 @@ def build_script_prompt(topic: Dict[str, Any], research_payload: Dict[str, Any])
 
         Requirements:
         - `hook` should be punchy but factual.
-        - `explanation` should fit roughly 20-30 seconds of speech.
-        - `five_whys_analysis` must contain exactly 5 bullets.
-        - `insight_takeaway` should sound memorable and practical.
-        - Keep the total narration suitable for 60-90 seconds.
+        - `main_point` must be exactly one clear, specific, educational point that the whole video builds around.
+        - `explanation` should fit roughly 50 seconds of speech and should support or unpack the `main_point`.
+        - Choose one main point rather than listing multiple competing lessons.
+        - `insight_takeaway` should conclude strongly and reinforce the same `main_point` in a memorable, practical way.
+        - Keep the total narration suitable for 90 seconds.
         """
     ).strip()
 
@@ -218,15 +252,16 @@ def build_scene_prompt(topic: Dict[str, Any], script_payload: Dict[str, Any], mi
 
         Requirements:
         - Create between {min_scenes} and {max_scenes} scenes.
-        - Keep the visual style consistent as an appealing cinematic oil painting with rich lighting and expressive brushwork.
-        - The full set of scene narrations must cover the spoken video from start to finish in order, including the hook, explanation, five whys, and takeaway, without major omissions.
+        - Keep the visual style consistent as a digital painting with richly layered brushwork, semi-realistic educational illustration, cinematic composition, atmospheric depth, expressive lighting, controlled color harmony, textured surfaces, soft but purposeful edges, a clear focal subject, visually readable storytelling, polished concept art finish, and modern editorial quality.
+        - The full set of scene narrations must cover the spoken video from start to finish in order, including the hook, main point, explanation, and takeaway, without major omissions.
+        - Every scene should support or reinforce the same single `main_point` chosen in the script.
         - Each `visual_focus` and `image_prompt` should closely reflect the specific claim, action, mechanism, or consequence described in that scene's narration.
         - Each scene must include 1 to 3 `caption_chunks` that follow the narration in spoken order.
         - `caption_chunks` should be short enough to read comfortably as subtitles and should not introduce any wording that is not already supported by the narration.
         - If the narration or topic includes a significant year, amount of money, count, or other number that materially improves the scene, include that exact number carefully and only if you are confident it is correct.
         - Do not invent statistics, dates, prices, or quantities that are not clearly supported by the topic or script payload.
         - Each `image_prompt` must be production-ready and should avoid generic stock-image compositions.
-        - Spread the scenes across the hook, explanation, 5 whys, and takeaway.
+        - Spread the scenes across the hook, the development of the main point, supporting explanation, and the concluding takeaway.
         - The visuals should be factual, symbolic, emotionally engaging, and easy to understand quickly.
         """
     ).strip()
@@ -243,7 +278,7 @@ def build_image_prompt(style_preamble: str, scene: Dict[str, Any]) -> str:
 
         Constraints:
         - No watermarks.
-        - Use an appealing cinematic oil painting style with rich lighting and expressive brushwork.
+        - Use a digital painting style with richly layered brushwork, semi-realistic educational illustration, cinematic composition, atmospheric depth, expressive lighting, controlled color harmony, textured surfaces, soft but purposeful edges, a clear focal subject, visually readable storytelling, polished concept art finish, and modern editorial quality.
         - Avoid generic stock-photo aesthetics.
         - Keep the composition clear with one obvious focal point.
         - Simple numerals are allowed only when they are significant and factually grounded in the scene.
@@ -254,6 +289,8 @@ def build_image_prompt(style_preamble: str, scene: Dict[str, Any]) -> str:
 
 def build_tts_instructions() -> str:
     return (
-        "Speak clearly, warmly, and confidently. Keep the pace steady for a short "
-        "educational explainer. Avoid dramatic performance."
+        "Use a clear, warm, and confident tone. Speak like an enthusiastic educator explaining something interesting. "
+        "Start slightly energetic to hook attention, then maintain a steady, natural pace. "
+        "Emphasize important words and key ideas. Keep it conversational, engaging, and easy to follow. "
+        "Avoid sounding robotic, monotone, or overly dramatic."
     )

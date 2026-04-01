@@ -27,7 +27,7 @@ edu_video_project/
 └─ generated_videos/
 ```
 
-All generated assets live in `generated_videos/<topic_slug>/`.
+All generated assets live in `generated_videos/<topic_id>-<topic_slug>/`.
 
 ## What The Pipeline Does
 
@@ -85,14 +85,19 @@ Default model config:
 - Audio generation: `gpt-4o-mini-tts`
 - Word-level transcription: `whisper-1` with `verbose_json` word timestamps
 
+Research defaults:
+
+- Research uses OpenAI Responses API web search by default for faster source-grounded drafting.
+- Set `EDU_RESEARCH_USE_WEB_SEARCH=false` if you want the older model-only research mode.
+
 You can change these in `.env`.
 
 ## Output Format
 
-For a topic with slug `apple`, the main output folder looks like:
+For a topic with id `company-001` and slug `apple`, the main output folder looks like:
 
 ```text
-generated_videos/apple/
+generated_videos/company-001-apple/
 ├─ research.json
 ├─ script_payload.json
 ├─ script.txt
@@ -115,13 +120,14 @@ generated_videos/apple/
 - estimated cost fields
 - QA warnings
 
+`research.json` now includes a top-level `sources` list when web search citations are available.
+
 Optional stitched outputs can also be created in the same folder:
 
 - `transcript_verbose.json`
 - `timing_manifest.json`
 - `captions.srt`
 - `captions.ass`
-- `final_video.mp4`
 - `final_video_captioned.mp4`
 
 ## Single Topic Test
@@ -146,16 +152,10 @@ python3 run_single_topic.py --slug apple --force
 
 ## Stitching And Captions
 
-Create timestamps, captions, and a stitched MP4 for an existing topic output:
+Create timestamps, captions, and a stitched captioned MP4 for an existing topic output:
 
 ```bash
 python3 stitch_video.py --slug apple
-```
-
-Also render a second MP4 with burned-in captions:
-
-```bash
-python3 stitch_video.py --slug apple --burn-captions
 ```
 
 Tune the scene crossfade length if needed:
@@ -169,7 +169,7 @@ The stitcher prefers `transcript_verbose.json` word timestamps when available, a
 When word timestamps are present, the caption pipeline now:
 
 - keeps timing data for each spoken word in `timing_manifest.json`
-- auto-splits long subtitle lines into short 1 to 4 word chunks for Shorts/TikTok pacing
+- auto-splits long subtitle lines into short chunks (up to about 6 words / 28 characters per line) for Shorts/TikTok pacing
 - writes both `captions.srt` for compatibility and `captions.ass` for highlight-ready styling
 - burns captions from the ASS track so the currently spoken word is highlighted on screen
 
@@ -213,6 +213,7 @@ These env vars are the main levers for overnight runs:
 - `EDU_AUDIO_STAGE_LIMIT`
 - `EDU_MAX_RETRIES`
 - `EDU_RETRY_BASE_DELAY`
+- `EDU_RESEARCH_USE_WEB_SEARCH`
 
 Suggested workflow:
 
@@ -256,6 +257,7 @@ This recreates `topics.json` with:
 
 ## Notes
 
-- The pipeline currently relies on model knowledge for fast factual drafting rather than external web research.
+- The default research path now uses OpenAI web search for faster source-grounded drafting.
+- Deep research is still not enabled because it is much slower per topic and is a poor fit for high-throughput batch runs.
 - Video stitching is intentionally deferred.
 - The first implementation optimizes for throughput, consistency, resumability, and easy prompt editing.

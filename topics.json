@@ -4,8 +4,8 @@
     "company_history": 300,
     "historical_event": 300,
     "artwork_history": 200,
-    "tech_concept": 200,
-    "total": 1000
+    "tech_concept": 400,
+    "total": 1200
   },
   "topics": [
     {
@@ -7007,6 +7007,1406 @@
       "niche": "tech_concept",
       "title": "Fraud detection systems",
       "framing_note": "Explain what Fraud detection systems is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-201",
+      "slug": "backpropagation",
+      "niche": "tech_concept",
+      "title": "Backpropagation",
+      "framing_note": "Explain what Backpropagation is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-202",
+      "slug": "automatic-differentiation",
+      "niche": "tech_concept",
+      "title": "Automatic differentiation",
+      "framing_note": "Explain what Automatic differentiation is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-203",
+      "slug": "computational-graphs",
+      "niche": "tech_concept",
+      "title": "Computational graphs",
+      "framing_note": "Explain what Computational graphs is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-204",
+      "slug": "gradient-descent",
+      "niche": "tech_concept",
+      "title": "Gradient descent",
+      "framing_note": "Explain what Gradient descent is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-205",
+      "slug": "stochastic-gradient-descent",
+      "niche": "tech_concept",
+      "title": "Stochastic gradient descent",
+      "framing_note": "Explain what Stochastic gradient descent is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-206",
+      "slug": "momentum-and-nesterov-acceleration",
+      "niche": "tech_concept",
+      "title": "Momentum and Nesterov acceleration",
+      "framing_note": "Explain what Momentum and Nesterov acceleration is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-207",
+      "slug": "adam-and-adamw-optimizers",
+      "niche": "tech_concept",
+      "title": "Adam and AdamW optimizers",
+      "framing_note": "Explain what Adam and AdamW optimizers is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-208",
+      "slug": "learning-rate-schedules-and-warmup",
+      "niche": "tech_concept",
+      "title": "Learning rate schedules and warmup",
+      "framing_note": "Explain what Learning rate schedules and warmup is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-209",
+      "slug": "vanishing-and-exploding-gradients",
+      "niche": "tech_concept",
+      "title": "Vanishing and exploding gradients",
+      "framing_note": "Explain what Vanishing and exploding gradients is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-210",
+      "slug": "residual-networks-and-skip-connections",
+      "niche": "tech_concept",
+      "title": "Residual networks and skip connections",
+      "framing_note": "Explain what Residual networks and skip connections is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-211",
+      "slug": "batch-normalization",
+      "niche": "tech_concept",
+      "title": "Batch normalization",
+      "framing_note": "Explain what Batch normalization is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-212",
+      "slug": "layer-normalization",
+      "niche": "tech_concept",
+      "title": "Layer normalization",
+      "framing_note": "Explain what Layer normalization is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-213",
+      "slug": "dropout-regularization",
+      "niche": "tech_concept",
+      "title": "Dropout regularization",
+      "framing_note": "Explain what Dropout regularization is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-214",
+      "slug": "weight-decay-and-l1-regularization",
+      "niche": "tech_concept",
+      "title": "Weight decay and L1 regularization",
+      "framing_note": "Explain what Weight decay and L1 regularization is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-215",
+      "slug": "convolutional-neural-networks",
+      "niche": "tech_concept",
+      "title": "Convolutional neural networks",
+      "framing_note": "Explain what Convolutional neural networks is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-216",
+      "slug": "pooling-layers-and-receptive-fields",
+      "niche": "tech_concept",
+      "title": "Pooling layers and receptive fields",
+      "framing_note": "Explain what Pooling layers and receptive fields is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-217",
+      "slug": "recurrent-neural-networks",
+      "niche": "tech_concept",
+      "title": "Recurrent neural networks",
+      "framing_note": "Explain what Recurrent neural networks is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-218",
+      "slug": "long-short-term-memory-lstm",
+      "niche": "tech_concept",
+      "title": "Long short-term memory (LSTM)",
+      "framing_note": "Explain what Long short-term memory (LSTM) is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-219",
+      "slug": "gated-recurrent-units-gru",
+      "niche": "tech_concept",
+      "title": "Gated recurrent units (GRU)",
+      "framing_note": "Explain what Gated recurrent units (GRU) is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-220",
+      "slug": "bidirectional-sequence-models",
+      "niche": "tech_concept",
+      "title": "Bidirectional sequence models",
+      "framing_note": "Explain what Bidirectional sequence models is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-221",
+      "slug": "encoder-decoder-attention",
+      "niche": "tech_concept",
+      "title": "Encoder-decoder attention",
+      "framing_note": "Explain what Encoder-decoder attention is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-222",
+      "slug": "scaled-dot-product-attention",
+      "niche": "tech_concept",
+      "title": "Scaled dot-product attention",
+      "framing_note": "Explain what Scaled dot-product attention is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-223",
+      "slug": "multi-head-self-attention",
+      "niche": "tech_concept",
+      "title": "Multi-head self-attention",
+      "framing_note": "Explain what Multi-head self-attention is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-224",
+      "slug": "transformer-feed-forward-blocks",
+      "niche": "tech_concept",
+      "title": "Transformer feed-forward blocks",
+      "framing_note": "Explain what Transformer feed-forward blocks is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-225",
+      "slug": "causal-masking-in-decoders",
+      "niche": "tech_concept",
+      "title": "Causal masking in decoders",
+      "framing_note": "Explain what Causal masking in decoders is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-226",
+      "slug": "sinusoidal-positional-encodings",
+      "niche": "tech_concept",
+      "title": "Sinusoidal positional encodings",
+      "framing_note": "Explain what Sinusoidal positional encodings is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-227",
+      "slug": "byte-pair-encoding-tokenization",
+      "niche": "tech_concept",
+      "title": "Byte pair encoding tokenization",
+      "framing_note": "Explain what Byte pair encoding tokenization is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-228",
+      "slug": "sentencepiece-tokenization",
+      "niche": "tech_concept",
+      "title": "SentencePiece tokenization",
+      "framing_note": "Explain what SentencePiece tokenization is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-229",
+      "slug": "word2vec-skip-gram-and-cbow",
+      "niche": "tech_concept",
+      "title": "Word2vec, skip-gram, and CBOW",
+      "framing_note": "Explain what Word2vec, skip-gram, and CBOW is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-230",
+      "slug": "negative-sampling-for-embeddings",
+      "niche": "tech_concept",
+      "title": "Negative sampling for embeddings",
+      "framing_note": "Explain what Negative sampling for embeddings is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-231",
+      "slug": "sequence-to-sequence-with-attention",
+      "niche": "tech_concept",
+      "title": "Sequence-to-sequence models with attention",
+      "framing_note": "Explain what Sequence-to-sequence models with attention is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-232",
+      "slug": "beam-search-and-text-sampling",
+      "niche": "tech_concept",
+      "title": "Beam search and text sampling",
+      "framing_note": "Explain what Beam search and text sampling is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-233",
+      "slug": "markov-decision-processes",
+      "niche": "tech_concept",
+      "title": "Markov decision processes",
+      "framing_note": "Explain what Markov decision processes is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-234",
+      "slug": "bellman-equations-and-optimality",
+      "niche": "tech_concept",
+      "title": "Bellman equations and optimality",
+      "framing_note": "Explain what Bellman equations and optimality is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-235",
+      "slug": "temporal-difference-learning",
+      "niche": "tech_concept",
+      "title": "Temporal-difference learning",
+      "framing_note": "Explain what Temporal-difference learning is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-236",
+      "slug": "q-learning-and-sarsa",
+      "niche": "tech_concept",
+      "title": "Q-learning and SARSA",
+      "framing_note": "Explain what Q-learning and SARSA is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-237",
+      "slug": "deep-q-networks-dqn",
+      "niche": "tech_concept",
+      "title": "Deep Q-networks (DQN)",
+      "framing_note": "Explain what Deep Q-networks (DQN) is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-238",
+      "slug": "policy-gradient-theorem",
+      "niche": "tech_concept",
+      "title": "The policy gradient theorem",
+      "framing_note": "Explain what The policy gradient theorem is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-239",
+      "slug": "actor-critic-methods",
+      "niche": "tech_concept",
+      "title": "Actor-critic methods",
+      "framing_note": "Explain what Actor-critic methods is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-240",
+      "slug": "proximal-policy-optimization-ppo",
+      "niche": "tech_concept",
+      "title": "Proximal policy optimization (PPO)",
+      "framing_note": "Explain what Proximal policy optimization (PPO) is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-241",
+      "slug": "trust-region-methods-in-rl",
+      "niche": "tech_concept",
+      "title": "Trust region methods in reinforcement learning",
+      "framing_note": "Explain what Trust region methods in reinforcement learning is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-242",
+      "slug": "exploration-versus-exploitation",
+      "niche": "tech_concept",
+      "title": "Exploration versus exploitation",
+      "framing_note": "Explain what Exploration versus exploitation is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-243",
+      "slug": "reward-shaping-and-curriculum-learning",
+      "niche": "tech_concept",
+      "title": "Reward shaping and curriculum learning",
+      "framing_note": "Explain what Reward shaping and curriculum learning is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-244",
+      "slug": "inverse-reinforcement-learning",
+      "niche": "tech_concept",
+      "title": "Inverse reinforcement learning",
+      "framing_note": "Explain what Inverse reinforcement learning is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-245",
+      "slug": "imitation-learning-and-behavioral-cloning",
+      "niche": "tech_concept",
+      "title": "Imitation learning and behavioral cloning",
+      "framing_note": "Explain what Imitation learning and behavioral cloning is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-246",
+      "slug": "model-based-reinforcement-learning",
+      "niche": "tech_concept",
+      "title": "Model-based reinforcement learning",
+      "framing_note": "Explain what Model-based reinforcement learning is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-247",
+      "slug": "multi-agent-reinforcement-learning",
+      "niche": "tech_concept",
+      "title": "Multi-agent reinforcement learning",
+      "framing_note": "Explain what Multi-agent reinforcement learning is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-248",
+      "slug": "hierarchical-reinforcement-learning",
+      "niche": "tech_concept",
+      "title": "Hierarchical reinforcement learning",
+      "framing_note": "Explain what Hierarchical reinforcement learning is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-249",
+      "slug": "offline-reinforcement-learning",
+      "niche": "tech_concept",
+      "title": "Offline reinforcement learning from datasets",
+      "framing_note": "Explain what Offline reinforcement learning from datasets is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-250",
+      "slug": "system-prompts-and-role-design",
+      "niche": "tech_concept",
+      "title": "System prompts and role design",
+      "framing_note": "Explain what System prompts and role design is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-251",
+      "slug": "few-shot-in-context-learning",
+      "niche": "tech_concept",
+      "title": "Few-shot in-context learning",
+      "framing_note": "Explain what Few-shot in-context learning is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-252",
+      "slug": "chain-of-thought-prompting",
+      "niche": "tech_concept",
+      "title": "Chain-of-thought prompting",
+      "framing_note": "Explain what Chain-of-thought prompting is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-253",
+      "slug": "tree-of-thoughts-reasoning",
+      "niche": "tech_concept",
+      "title": "Tree-of-thoughts reasoning",
+      "framing_note": "Explain what Tree-of-thoughts reasoning is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-254",
+      "slug": "self-consistency-decoding",
+      "niche": "tech_concept",
+      "title": "Self-consistency decoding",
+      "framing_note": "Explain what Self-consistency decoding is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-255",
+      "slug": "reinforcement-learning-from-human-feedback-rlhf",
+      "niche": "tech_concept",
+      "title": "Reinforcement learning from human feedback (RLHF)",
+      "framing_note": "Explain what Reinforcement learning from human feedback (RLHF) is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-256",
+      "slug": "direct-preference-optimization-dpo",
+      "niche": "tech_concept",
+      "title": "Direct preference optimization (DPO)",
+      "framing_note": "Explain what Direct preference optimization (DPO) is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-257",
+      "slug": "constitutional-ai-and-rule-based-alignment",
+      "niche": "tech_concept",
+      "title": "Constitutional AI and rule-based alignment",
+      "framing_note": "Explain what Constitutional AI and rule-based alignment is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-258",
+      "slug": "parameter-efficient-finetuning-peft",
+      "niche": "tech_concept",
+      "title": "Parameter-efficient fine-tuning (PEFT)",
+      "framing_note": "Explain what Parameter-efficient fine-tuning (PEFT) is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-259",
+      "slug": "low-rank-adaptation-lora",
+      "niche": "tech_concept",
+      "title": "Low-rank adaptation (LoRA)",
+      "framing_note": "Explain what Low-rank adaptation (LoRA) is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-260",
+      "slug": "qlora-quantized-finetuning",
+      "niche": "tech_concept",
+      "title": "QLoRA and quantized fine-tuning",
+      "framing_note": "Explain what QLoRA and quantized fine-tuning is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-261",
+      "slug": "mixture-of-experts-routing",
+      "niche": "tech_concept",
+      "title": "Mixture-of-experts routing",
+      "framing_note": "Explain what Mixture-of-experts routing is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-262",
+      "slug": "speculative-decoding-speedup",
+      "niche": "tech_concept",
+      "title": "Speculative decoding for speed",
+      "framing_note": "Explain what Speculative decoding for speed is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-263",
+      "slug": "tool-calling-and-function-plugins",
+      "niche": "tech_concept",
+      "title": "Tool calling and function plugins",
+      "framing_note": "Explain what Tool calling and function plugins is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-264",
+      "slug": "react-reasoning-and-acting-agents",
+      "niche": "tech_concept",
+      "title": "ReAct reasoning-and-acting agents",
+      "framing_note": "Explain what ReAct reasoning-and-acting agents is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-265",
+      "slug": "planning-loops-in-llm-agents",
+      "niche": "tech_concept",
+      "title": "Planning loops in LLM agents",
+      "framing_note": "Explain what Planning loops in LLM agents is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-266",
+      "slug": "long-term-memory-for-ai-agents",
+      "niche": "tech_concept",
+      "title": "Long-term memory for AI agents",
+      "framing_note": "Explain what Long-term memory for AI agents is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-267",
+      "slug": "hybrid-retrieval-augmented-pipelines",
+      "niche": "tech_concept",
+      "title": "Hybrid retrieval-augmented pipelines",
+      "framing_note": "Explain what Hybrid retrieval-augmented pipelines is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-268",
+      "slug": "graph-neural-networks",
+      "niche": "tech_concept",
+      "title": "Graph neural networks",
+      "framing_note": "Explain what Graph neural networks is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-269",
+      "slug": "message-passing-neural-networks",
+      "niche": "tech_concept",
+      "title": "Message passing neural networks",
+      "framing_note": "Explain what Message passing neural networks is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-270",
+      "slug": "named-entity-recognition-nlp",
+      "niche": "tech_concept",
+      "title": "Named entity recognition",
+      "framing_note": "Explain what Named entity recognition is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-271",
+      "slug": "coreference-resolution",
+      "niche": "tech_concept",
+      "title": "Coreference resolution",
+      "framing_note": "Explain what Coreference resolution is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-272",
+      "slug": "dependency-parsing",
+      "niche": "tech_concept",
+      "title": "Dependency parsing",
+      "framing_note": "Explain what Dependency parsing is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-273",
+      "slug": "sentiment-analysis-with-ml",
+      "niche": "tech_concept",
+      "title": "Sentiment analysis with ML",
+      "framing_note": "Explain what Sentiment analysis with ML is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-274",
+      "slug": "neural-machine-translation",
+      "niche": "tech_concept",
+      "title": "Neural machine translation",
+      "framing_note": "Explain what Neural machine translation is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-275",
+      "slug": "extractive-and-abstractive-summarization",
+      "niche": "tech_concept",
+      "title": "Extractive and abstractive summarization",
+      "framing_note": "Explain what Extractive and abstractive summarization is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-276",
+      "slug": "open-domain-question-answering",
+      "niche": "tech_concept",
+      "title": "Open-domain question answering",
+      "framing_note": "Explain what Open-domain question answering is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-277",
+      "slug": "semantic-segmentation-deep-learning",
+      "niche": "tech_concept",
+      "title": "Semantic segmentation in deep learning",
+      "framing_note": "Explain what Semantic segmentation in deep learning is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-278",
+      "slug": "region-based-object-detection",
+      "niche": "tech_concept",
+      "title": "Region-based object detection",
+      "framing_note": "Explain what Region-based object detection is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-279",
+      "slug": "generative-adversarial-networks",
+      "niche": "tech_concept",
+      "title": "Generative adversarial networks",
+      "framing_note": "Explain what Generative adversarial networks is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-280",
+      "slug": "wasserstein-gans-and-stability",
+      "niche": "tech_concept",
+      "title": "Wasserstein GANs and training stability",
+      "framing_note": "Explain what Wasserstein GANs and training stability is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-281",
+      "slug": "variational-autoencoders",
+      "niche": "tech_concept",
+      "title": "Variational autoencoders",
+      "framing_note": "Explain what Variational autoencoders is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-282",
+      "slug": "denoising-diffusion-probabilistic-models",
+      "niche": "tech_concept",
+      "title": "Denoising diffusion probabilistic models",
+      "framing_note": "Explain what Denoising diffusion probabilistic models is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-283",
+      "slug": "score-based-generative-modeling",
+      "niche": "tech_concept",
+      "title": "Score-based generative modeling",
+      "framing_note": "Explain what Score-based generative modeling is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-284",
+      "slug": "normalizing-flows",
+      "niche": "tech_concept",
+      "title": "Normalizing flows",
+      "framing_note": "Explain what Normalizing flows is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-285",
+      "slug": "supervised-learning-fundamentals",
+      "niche": "tech_concept",
+      "title": "Supervised learning fundamentals",
+      "framing_note": "Explain what Supervised learning fundamentals is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-286",
+      "slug": "unsupervised-clustering-methods",
+      "niche": "tech_concept",
+      "title": "Unsupervised clustering methods",
+      "framing_note": "Explain what Unsupervised clustering methods is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-287",
+      "slug": "semi-supervised-learning",
+      "niche": "tech_concept",
+      "title": "Semi-supervised learning",
+      "framing_note": "Explain what Semi-supervised learning is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-288",
+      "slug": "self-supervised-contrastive-learning",
+      "niche": "tech_concept",
+      "title": "Self-supervised contrastive learning",
+      "framing_note": "Explain what Self-supervised contrastive learning is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-289",
+      "slug": "simclr-and-moco",
+      "niche": "tech_concept",
+      "title": "SimCLR and MoCo",
+      "framing_note": "Explain what SimCLR and MoCo is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-290",
+      "slug": "triplet-loss-and-metric-learning",
+      "niche": "tech_concept",
+      "title": "Triplet loss and metric learning",
+      "framing_note": "Explain what Triplet loss and metric learning is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-291",
+      "slug": "random-forests-and-bagging",
+      "niche": "tech_concept",
+      "title": "Random forests and bagging",
+      "framing_note": "Explain what Random forests and bagging is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-292",
+      "slug": "gradient-boosting-machines",
+      "niche": "tech_concept",
+      "title": "Gradient boosting machines",
+      "framing_note": "Explain what Gradient boosting machines is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-293",
+      "slug": "support-vector-machines",
+      "niche": "tech_concept",
+      "title": "Support vector machines",
+      "framing_note": "Explain what Support vector machines is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-294",
+      "slug": "naive-bayes-classifiers",
+      "niche": "tech_concept",
+      "title": "Naive Bayes classifiers",
+      "framing_note": "Explain what Naive Bayes classifiers is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-295",
+      "slug": "k-means-clustering",
+      "niche": "tech_concept",
+      "title": "K-means clustering",
+      "framing_note": "Explain what K-means clustering is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-296",
+      "slug": "gaussian-mixture-models-and-em",
+      "niche": "tech_concept",
+      "title": "Gaussian mixture models and EM",
+      "framing_note": "Explain what Gaussian mixture models and EM is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-297",
+      "slug": "principal-component-analysis",
+      "niche": "tech_concept",
+      "title": "Principal component analysis",
+      "framing_note": "Explain what Principal component analysis is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-298",
+      "slug": "bias-variance-tradeoff",
+      "niche": "tech_concept",
+      "title": "The bias-variance tradeoff",
+      "framing_note": "Explain what The bias-variance tradeoff is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-299",
+      "slug": "cross-validation-and-hyperparameter-search",
+      "niche": "tech_concept",
+      "title": "Cross-validation and hyperparameter search",
+      "framing_note": "Explain what Cross-validation and hyperparameter search is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-300",
+      "slug": "bayesian-neural-networks",
+      "niche": "tech_concept",
+      "title": "Bayesian neural networks",
+      "framing_note": "Explain what Bayesian neural networks is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-301",
+      "slug": "bare-metal-embedded-programming",
+      "niche": "tech_concept",
+      "title": "Bare metal embedded programming",
+      "framing_note": "Explain what Bare metal embedded programming is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-302",
+      "slug": "mcu-peripherals-and-memory-mapped-io",
+      "niche": "tech_concept",
+      "title": "MCU peripherals and memory-mapped I/O",
+      "framing_note": "Explain what MCU peripherals and memory-mapped I/O is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-303",
+      "slug": "real-time-operating-systems-fundamentals",
+      "niche": "tech_concept",
+      "title": "Real-time operating systems fundamentals",
+      "framing_note": "Explain what Real-time operating systems fundamentals is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-304",
+      "slug": "rtos-priority-based-preemptive-scheduling",
+      "niche": "tech_concept",
+      "title": "RTOS priority-based preemptive scheduling",
+      "framing_note": "Explain what RTOS priority-based preemptive scheduling is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-305",
+      "slug": "rtos-mutexes-semaphores-and-deadlocks",
+      "niche": "tech_concept",
+      "title": "RTOS mutexes, semaphores, and deadlocks",
+      "framing_note": "Explain what RTOS mutexes, semaphores, and deadlocks is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-306",
+      "slug": "interrupt-service-routines-and-latency",
+      "niche": "tech_concept",
+      "title": "Interrupt service routines and latency",
+      "framing_note": "Explain what Interrupt service routines and latency is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-307",
+      "slug": "dma-engine-programming",
+      "niche": "tech_concept",
+      "title": "DMA engine programming",
+      "framing_note": "Explain what DMA engine programming is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-308",
+      "slug": "embedded-watchdog-and-fault-recovery",
+      "niche": "tech_concept",
+      "title": "Embedded watchdog timers and fault recovery",
+      "framing_note": "Explain what Embedded watchdog timers and fault recovery is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-309",
+      "slug": "dynamic-voltage-and-frequency-scaling",
+      "niche": "tech_concept",
+      "title": "Dynamic voltage and frequency scaling",
+      "framing_note": "Explain what Dynamic voltage and frequency scaling is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-310",
+      "slug": "deep-sleep-and-wake-sources",
+      "niche": "tech_concept",
+      "title": "Deep sleep modes and wake sources",
+      "framing_note": "Explain what Deep sleep modes and wake sources is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-311",
+      "slug": "energy-efficient-sensing-patterns",
+      "niche": "tech_concept",
+      "title": "Energy-efficient sensing patterns",
+      "framing_note": "Explain what Energy-efficient sensing patterns is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-312",
+      "slug": "i2c-spi-uart-sensor-buses",
+      "niche": "tech_concept",
+      "title": "I2C, SPI, and UART sensor buses",
+      "framing_note": "Explain what I2C, SPI, and UART sensor buses is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-313",
+      "slug": "adc-sampling-and-anti-aliasing",
+      "niche": "tech_concept",
+      "title": "ADC sampling and anti-aliasing",
+      "framing_note": "Explain what ADC sampling and anti-aliasing is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-314",
+      "slug": "component-based-embedded-architecture",
+      "niche": "tech_concept",
+      "title": "Component-based embedded architecture",
+      "framing_note": "Explain what Component-based embedded architecture is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-315",
+      "slug": "hardware-software-partitioning",
+      "niche": "tech_concept",
+      "title": "Hardware-software partitioning",
+      "framing_note": "Explain what Hardware-software partitioning is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-316",
+      "slug": "fpga-acceleration-in-embedded-systems",
+      "niche": "tech_concept",
+      "title": "FPGA acceleration in embedded systems",
+      "framing_note": "Explain what FPGA acceleration in embedded systems is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-317",
+      "slug": "high-level-synthesis-for-fpgas",
+      "niche": "tech_concept",
+      "title": "High-level synthesis for FPGAs",
+      "framing_note": "Explain what High-level synthesis for FPGAs is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-318",
+      "slug": "tinyml-on-microcontrollers",
+      "niche": "tech_concept",
+      "title": "TinyML on microcontrollers",
+      "framing_note": "Explain what TinyML on microcontrollers is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-319",
+      "slug": "int8-quantization-for-edge-inference",
+      "niche": "tech_concept",
+      "title": "INT8 quantization for edge inference",
+      "framing_note": "Explain what INT8 quantization for edge inference is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-320",
+      "slug": "cmsis-nn-kernels",
+      "niche": "tech_concept",
+      "title": "CMSIS-NN kernels",
+      "framing_note": "Explain what CMSIS-NN kernels is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-321",
+      "slug": "iot-protocols-mqtt-and-coap",
+      "niche": "tech_concept",
+      "title": "IoT protocols MQTT and CoAP",
+      "framing_note": "Explain what IoT protocols MQTT and CoAP is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-322",
+      "slug": "ble-mesh-and-proximity-networking",
+      "niche": "tech_concept",
+      "title": "BLE mesh and proximity networking",
+      "framing_note": "Explain what BLE mesh and proximity networking is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-323",
+      "slug": "lora-wan-for-low-power-sensors",
+      "niche": "tech_concept",
+      "title": "LoRaWAN for low-power sensors",
+      "framing_note": "Explain what LoRaWAN for low-power sensors is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-324",
+      "slug": "radio-backscatter-communication",
+      "niche": "tech_concept",
+      "title": "Radio backscatter communication",
+      "framing_note": "Explain what Radio backscatter communication is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-325",
+      "slug": "lifi-visible-light-communication",
+      "niche": "tech_concept",
+      "title": "LiFi and visible light communication",
+      "framing_note": "Explain what LiFi and visible light communication is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-326",
+      "slug": "cross-compilation-toolchains",
+      "niche": "tech_concept",
+      "title": "Cross-compilation toolchains",
+      "framing_note": "Explain what Cross-compilation toolchains is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-327",
+      "slug": "jtag-swd-debugging-embedded",
+      "niche": "tech_concept",
+      "title": "JTAG and SWD debugging for embedded systems",
+      "framing_note": "Explain what JTAG and SWD debugging for embedded systems is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-328",
+      "slug": "ota-firmware-updates-secure",
+      "niche": "tech_concept",
+      "title": "Secure over-the-air firmware updates",
+      "framing_note": "Explain what Secure over-the-air firmware updates is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-329",
+      "slug": "memory-protection-units-embedded",
+      "niche": "tech_concept",
+      "title": "Memory protection units in embedded systems",
+      "framing_note": "Explain what Memory protection units in embedded systems is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-330",
+      "slug": "trusted-execution-environments-embedded",
+      "niche": "tech_concept",
+      "title": "Trusted execution environments on embedded devices",
+      "framing_note": "Explain what Trusted execution environments on embedded devices is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-331",
+      "slug": "rate-monotonic-and-edf-scheduling",
+      "niche": "tech_concept",
+      "title": "Rate monotonic and earliest-deadline-first scheduling",
+      "framing_note": "Explain what Rate monotonic and earliest-deadline-first scheduling is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-332",
+      "slug": "worst-case-execution-time-wcet",
+      "niche": "tech_concept",
+      "title": "Worst-case execution time analysis",
+      "framing_note": "Explain what Worst-case execution time analysis is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-333",
+      "slug": "misra-c-and-embedded-safety",
+      "niche": "tech_concept",
+      "title": "MISRA C and embedded safety standards",
+      "framing_note": "Explain what MISRA C and embedded safety standards is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-334",
+      "slug": "stack-overflow-mitigation-embedded",
+      "niche": "tech_concept",
+      "title": "Stack overflow mitigation in embedded firmware",
+      "framing_note": "Explain what Stack overflow mitigation in embedded firmware is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-335",
+      "slug": "strips-and-classical-planning",
+      "niche": "tech_concept",
+      "title": "STRIPS and classical planning",
+      "framing_note": "Explain what STRIPS and classical planning is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-336",
+      "slug": "pddl-and-action-representation",
+      "niche": "tech_concept",
+      "title": "PDDL and action representation",
+      "framing_note": "Explain what PDDL and action representation is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-337",
+      "slug": "hierarchical-task-networks-htn",
+      "niche": "tech_concept",
+      "title": "Hierarchical task networks (HTN)",
+      "framing_note": "Explain what Hierarchical task networks (HTN) is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-338",
+      "slug": "graphplan-and-plan-space-search",
+      "niche": "tech_concept",
+      "title": "Graphplan and plan-space search",
+      "framing_note": "Explain what Graphplan and plan-space search is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-339",
+      "slug": "heuristic-planning-fast-forward",
+      "niche": "tech_concept",
+      "title": "Heuristic planning and relaxed planning graphs",
+      "framing_note": "Explain what Heuristic planning and relaxed planning graphs is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-340",
+      "slug": "temporal-planning-and-resource-constraints",
+      "niche": "tech_concept",
+      "title": "Temporal planning and resource constraints",
+      "framing_note": "Explain what Temporal planning and resource constraints is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-341",
+      "slug": "utility-functions-and-rational-choice",
+      "niche": "tech_concept",
+      "title": "Utility functions and rational choice",
+      "framing_note": "Explain what Utility functions and rational choice is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-342",
+      "slug": "influence-diagrams-decision-analysis",
+      "niche": "tech_concept",
+      "title": "Influence diagrams for decision analysis",
+      "framing_note": "Explain what Influence diagrams for decision analysis is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-343",
+      "slug": "pomdps-belief-states",
+      "niche": "tech_concept",
+      "title": "POMDPs and belief-state planning",
+      "framing_note": "Explain what POMDPs and belief-state planning is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-344",
+      "slug": "online-replanning-under-uncertainty",
+      "niche": "tech_concept",
+      "title": "Online replanning under uncertainty",
+      "framing_note": "Explain what Online replanning under uncertainty is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-345",
+      "slug": "monte-carlo-tree-search-decisions",
+      "niche": "tech_concept",
+      "title": "Monte Carlo tree search for sequential decisions",
+      "framing_note": "Explain what Monte Carlo tree search for sequential decisions is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-346",
+      "slug": "nash-equilibrium-and-game-theory-basics",
+      "niche": "tech_concept",
+      "title": "Nash equilibrium and game theory basics",
+      "framing_note": "Explain what Nash equilibrium and game theory basics is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-347",
+      "slug": "bayesian-games-and-types",
+      "niche": "tech_concept",
+      "title": "Bayesian games and private types",
+      "framing_note": "Explain what Bayesian games and private types is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-348",
+      "slug": "mechanism-design-basics",
+      "niche": "tech_concept",
+      "title": "Mechanism design basics",
+      "framing_note": "Explain what Mechanism design basics is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-349",
+      "slug": "cooperative-and-competitive-multi-agent-planning",
+      "niche": "tech_concept",
+      "title": "Cooperative and competitive multi-agent planning",
+      "framing_note": "Explain what Cooperative and competitive multi-agent planning is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-350",
+      "slug": "human-ai-teaming-and-shared-control",
+      "niche": "tech_concept",
+      "title": "Human-AI teaming and shared control",
+      "framing_note": "Explain what Human-AI teaming and shared control is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-351",
+      "slug": "symbolic-neuro-symbolic-planning",
+      "niche": "tech_concept",
+      "title": "Symbolic and neuro-symbolic planning",
+      "framing_note": "Explain what Symbolic and neuro-symbolic planning is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-352",
+      "slug": "contingent-and-conformant-planning",
+      "niche": "tech_concept",
+      "title": "Contingent and conformant planning",
+      "framing_note": "Explain what Contingent and conformant planning is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-353",
+      "slug": "probabilistic-planning-with-sampling",
+      "niche": "tech_concept",
+      "title": "Probabilistic planning with sampling",
+      "framing_note": "Explain what Probabilistic planning with sampling is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-354",
+      "slug": "constraint-satisfaction-in-planning",
+      "niche": "tech_concept",
+      "title": "Constraint satisfaction in planning",
+      "framing_note": "Explain what Constraint satisfaction in planning is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-355",
+      "slug": "motion-planning-and-rrt",
+      "niche": "tech_concept",
+      "title": "Motion planning and RRT algorithms",
+      "framing_note": "Explain what Motion planning and RRT algorithms is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-356",
+      "slug": "task-and-motion-planning",
+      "niche": "tech_concept",
+      "title": "Task and motion planning",
+      "framing_note": "Explain what Task and motion planning is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-357",
+      "slug": "value-iteration-and-policy-iteration-mdps",
+      "niche": "tech_concept",
+      "title": "Value iteration and policy iteration in MDPs",
+      "framing_note": "Explain what Value iteration and policy iteration in MDPs is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-358",
+      "slug": "belief-propagation-in-pomdps",
+      "niche": "tech_concept",
+      "title": "Belief updates and solvers for POMDPs",
+      "framing_note": "Explain what Belief updates and solvers for POMDPs is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-359",
+      "slug": "partial-observability-and-sensing-actions",
+      "niche": "tech_concept",
+      "title": "Partial observability and sensing actions",
+      "framing_note": "Explain what Partial observability and sensing actions is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-360",
+      "slug": "reward-design-and-incentive-alignment-planning",
+      "niche": "tech_concept",
+      "title": "Reward design and incentive alignment in planning",
+      "framing_note": "Explain what Reward design and incentive alignment in planning is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-361",
+      "slug": "stackelberg-games-and-security",
+      "niche": "tech_concept",
+      "title": "Stackelberg games and security decisions",
+      "framing_note": "Explain what Stackelberg games and security decisions is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-362",
+      "slug": "evolutionary-game-theory-basics",
+      "niche": "tech_concept",
+      "title": "Evolutionary game theory basics",
+      "framing_note": "Explain what Evolutionary game theory basics is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-363",
+      "slug": "correlated-equilibrium",
+      "niche": "tech_concept",
+      "title": "Correlated equilibrium",
+      "framing_note": "Explain what Correlated equilibrium is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-364",
+      "slug": "decentralized-partially-observable-mdps",
+      "niche": "tech_concept",
+      "title": "Decentralized partially observable MDPs",
+      "framing_note": "Explain what Decentralized partially observable MDPs is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-365",
+      "slug": "dec-pomdp-multi-agent-coordination",
+      "niche": "tech_concept",
+      "title": "Dec-POMDPs and multi-agent coordination",
+      "framing_note": "Explain what Dec-POMDPs and multi-agent coordination is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-366",
+      "slug": "automated-planning-verification",
+      "niche": "tech_concept",
+      "title": "Automated planning verification",
+      "framing_note": "Explain what Automated planning verification is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-367",
+      "slug": "planning-as-sat-and-smt",
+      "niche": "tech_concept",
+      "title": "Planning as SAT and SMT solving",
+      "framing_note": "Explain what Planning as SAT and SMT solving is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-368",
+      "slug": "hypervisor-types-type1-type2",
+      "niche": "tech_concept",
+      "title": "Type-1 and Type-2 hypervisors",
+      "framing_note": "Explain what Type-1 and Type-2 hypervisors is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-369",
+      "slug": "hardware-virtualization-extensions",
+      "niche": "tech_concept",
+      "title": "Hardware virtualization extensions",
+      "framing_note": "Explain what Hardware virtualization extensions is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-370",
+      "slug": "virtual-machine-live-migration",
+      "niche": "tech_concept",
+      "title": "Virtual machine live migration",
+      "framing_note": "Explain what Virtual machine live migration is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-371",
+      "slug": "multitenancy-and-noisy-neighbors",
+      "niche": "tech_concept",
+      "title": "Multitenancy and noisy neighbor effects",
+      "framing_note": "Explain what Multitenancy and noisy neighbor effects is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-372",
+      "slug": "data-center-network-topologies",
+      "niche": "tech_concept",
+      "title": "Data center network topologies",
+      "framing_note": "Explain what Data center network topologies is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-373",
+      "slug": "iaas-paas-saas-service-models",
+      "niche": "tech_concept",
+      "title": "IaaS, PaaS, and SaaS service models",
+      "framing_note": "Explain what IaaS, PaaS, and SaaS service models is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-374",
+      "slug": "public-private-hybrid-cloud-deployment",
+      "niche": "tech_concept",
+      "title": "Public, private, and hybrid cloud deployment",
+      "framing_note": "Explain what Public, private, and hybrid cloud deployment is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-375",
+      "slug": "cloud-elasticity-and-auto-scaling",
+      "niche": "tech_concept",
+      "title": "Cloud elasticity and auto scaling",
+      "framing_note": "Explain what Cloud elasticity and auto scaling is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-376",
+      "slug": "load-balancing-algorithms-cloud",
+      "niche": "tech_concept",
+      "title": "Load balancing algorithms in the cloud",
+      "framing_note": "Explain what Load balancing algorithms in the cloud is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-377",
+      "slug": "capacity-planning-and-right-sizing",
+      "niche": "tech_concept",
+      "title": "Capacity planning and right-sizing",
+      "framing_note": "Explain what Capacity planning and right-sizing is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-378",
+      "slug": "cloud-economics-and-op-ex-models",
+      "niche": "tech_concept",
+      "title": "Cloud economics and operating expenditure models",
+      "framing_note": "Explain what Cloud economics and operating expenditure models is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-379",
+      "slug": "total-cost-of-ownership-cloud",
+      "niche": "tech_concept",
+      "title": "Total cost of ownership in the cloud",
+      "framing_note": "Explain what Total cost of ownership in the cloud is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-380",
+      "slug": "spot-instances-and-preemptible-vms",
+      "niche": "tech_concept",
+      "title": "Spot instances and preemptible VMs",
+      "framing_note": "Explain what Spot instances and preemptible VMs is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-381",
+      "slug": "kubernetes-operators-and-crds",
+      "niche": "tech_concept",
+      "title": "Kubernetes operators and custom resources",
+      "framing_note": "Explain what Kubernetes operators and custom resources is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-382",
+      "slug": "helm-charts-and-package-management",
+      "niche": "tech_concept",
+      "title": "Helm charts and Kubernetes package management",
+      "framing_note": "Explain what Helm charts and Kubernetes package management is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-383",
+      "slug": "service-mesh-istio-basics",
+      "niche": "tech_concept",
+      "title": "Service meshes and Istio basics",
+      "framing_note": "Explain what Service meshes and Istio basics is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-384",
+      "slug": "container-networking-cni",
+      "niche": "tech_concept",
+      "title": "Container networking interfaces (CNI)",
+      "framing_note": "Explain what Container networking interfaces (CNI) is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-385",
+      "slug": "container-storage-csi",
+      "niche": "tech_concept",
+      "title": "Container storage interfaces (CSI)",
+      "framing_note": "Explain what Container storage interfaces (CSI) is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-386",
+      "slug": "oci-images-and-container-runtimes",
+      "niche": "tech_concept",
+      "title": "OCI images and container runtimes",
+      "framing_note": "Explain what OCI images and container runtimes is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-387",
+      "slug": "serverless-cold-starts-and-limits",
+      "niche": "tech_concept",
+      "title": "Serverless cold starts and resource limits",
+      "framing_note": "Explain what Serverless cold starts and resource limits is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-388",
+      "slug": "function-as-a-service-patterns",
+      "niche": "tech_concept",
+      "title": "Function-as-a-service design patterns",
+      "framing_note": "Explain what Function-as-a-service design patterns is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-389",
+      "slug": "event-driven-architectures-cloud",
+      "niche": "tech_concept",
+      "title": "Event-driven architectures on the cloud",
+      "framing_note": "Explain what Event-driven architectures on the cloud is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-390",
+      "slug": "infrastructure-as-code-terraform",
+      "niche": "tech_concept",
+      "title": "Infrastructure as code with Terraform",
+      "framing_note": "Explain what Infrastructure as code with Terraform is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-391",
+      "slug": "cloud-observability-metrics-logs-traces",
+      "niche": "tech_concept",
+      "title": "Cloud observability: metrics, logs, and traces",
+      "framing_note": "Explain what Cloud observability: metrics, logs, and traces is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-392",
+      "slug": "distributed-tracing-opentelemetry",
+      "niche": "tech_concept",
+      "title": "Distributed tracing with OpenTelemetry",
+      "framing_note": "Explain what Distributed tracing with OpenTelemetry is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-393",
+      "slug": "slos-slis-and-error-budgets",
+      "niche": "tech_concept",
+      "title": "SLOs, SLIs, and error budgets",
+      "framing_note": "Explain what SLOs, SLIs, and error budgets is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-394",
+      "slug": "multi-region-and-disaster-recovery-cloud",
+      "niche": "tech_concept",
+      "title": "Multi-region deployments and cloud disaster recovery",
+      "framing_note": "Explain what Multi-region deployments and cloud disaster recovery is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-395",
+      "slug": "shared-responsibility-model-security",
+      "niche": "tech_concept",
+      "title": "The shared responsibility model for cloud security",
+      "framing_note": "Explain what The shared responsibility model for cloud security is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-396",
+      "slug": "cloud-identity-and-iam-patterns",
+      "niche": "tech_concept",
+      "title": "Cloud identity and IAM patterns",
+      "framing_note": "Explain what Cloud identity and IAM patterns is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-397",
+      "slug": "secrets-management-in-cloud",
+      "niche": "tech_concept",
+      "title": "Secrets management in the cloud",
+      "framing_note": "Explain what Secrets management in the cloud is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-398",
+      "slug": "vpc-peering-and-private-cloud-networking",
+      "niche": "tech_concept",
+      "title": "VPC peering and private cloud networking",
+      "framing_note": "Explain what VPC peering and private cloud networking is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-399",
+      "slug": "cloud-native-databases-and-sharding",
+      "niche": "tech_concept",
+      "title": "Cloud-native databases and sharding",
+      "framing_note": "Explain what Cloud-native databases and sharding is, how it works, why it spread, and where it quietly affects daily life."
+    },
+    {
+      "id": "tech-400",
+      "slug": "edge-to-cloud-hybrid-pipelines",
+      "niche": "tech_concept",
+      "title": "Edge-to-cloud hybrid data pipelines",
+      "framing_note": "Explain what Edge-to-cloud hybrid data pipelines is, how it works, why it spread, and where it quietly affects daily life."
     }
   ]
 }
