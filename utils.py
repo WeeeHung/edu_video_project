@@ -64,22 +64,27 @@ def strip_code_fences(text: str) -> str:
     return cleaned
 
 
+def _extract_first_json_value(text: str) -> Any:
+    decoder = json.JSONDecoder()
+    for opener, expected_type in (("{", dict), ("[", list)):
+        for index, char in enumerate(text):
+            if char != opener:
+                continue
+            try:
+                value, _ = decoder.raw_decode(text[index:])
+            except json.JSONDecodeError:
+                continue
+            if isinstance(value, expected_type):
+                return value
+    raise ValueError("Could not parse JSON from model response.")
+
+
 def parse_json_response(text: str) -> Any:
     cleaned = strip_code_fences(text)
     try:
         return json.loads(cleaned)
     except json.JSONDecodeError:
-        pass
-
-    object_match = re.search(r"\{.*\}", cleaned, re.DOTALL)
-    if object_match:
-        return json.loads(object_match.group(0))
-
-    array_match = re.search(r"\[.*\]", cleaned, re.DOTALL)
-    if array_match:
-        return json.loads(array_match.group(0))
-
-    raise ValueError("Could not parse JSON from model response.")
+        return _extract_first_json_value(cleaned)
 
 
 def retry_call(
@@ -108,11 +113,17 @@ def flatten_script_for_tts(script_payload: Dict[str, Any]) -> str:
     script = script_payload["script"]
     segments = [
         script["hook"].strip(),
+        script["main_point"].strip(),
         script["explanation"].strip(),
-        " ".join(item.strip() for item in script["five_whys_analysis"]),
         script["insight_takeaway"].strip(),
     ]
     return "\n\n".join(segment for segment in segments if segment)
+
+
+def flatten_scene_narrations(scene_payload: Dict[str, Any]) -> str:
+    scenes = scene_payload.get("scenes", [])
+    narration_segments = [str(scene.get("narration", "")).strip() for scene in scenes]
+    return "\n\n".join(segment for segment in narration_segments if segment)
 
 
 def format_script_txt(script_payload: Dict[str, Any]) -> str:
@@ -120,15 +131,14 @@ def format_script_txt(script_payload: Dict[str, Any]) -> str:
     lines = [
         f"HOOK (0-3s): {script['hook'].strip()}",
         "",
-        f"EXPLANATION (3-30s): {script['explanation'].strip()}",
+        f"MAIN POINT (3-12s): {script['main_point'].strip()}",
         "",
-        "5WHYS ANALYSIS (30-60s):",
+        f"EXPLANATION (12-65s): {script['explanation'].strip()}",
     ]
-    lines.extend(f"- Why {index}: {item.strip()}" for index, item in enumerate(script["five_whys_analysis"], start=1))
     lines.extend(
         [
             "",
-            f"INSIGHT / TAKEAWAY (60-90s): {script['insight_takeaway'].strip()}",
+            f"INSIGHT / TAKEAWAY (65-90s): {script['insight_takeaway'].strip()}",
             "",
         ]
     )
@@ -139,6 +149,10 @@ def collect_existing_scene_images(topic_dir: Path) -> Iterable[Path]:
     return sorted(topic_dir.glob("scene_*.png"))
 
 
+def topic_output_dir_name(topic_id: str, slug: str) -> str:
+    return f"{topic_id}-{slug}"
+
+
 def maybe_float(value: str | None) -> Optional[float]:
     if value is None:
         return None
@@ -146,6 +160,17 @@ def maybe_float(value: str | None) -> Optional[float]:
     if not value:
         return None
     return float(value)
+
+
+def safe_bool(value: str | None, default: bool) -> bool:
+    if value is None or not value.strip():
+        return default
+    normalized = value.strip().lower()
+    if normalized in {"1", "true", "yes", "on"}:
+        return True
+    if normalized in {"0", "false", "no", "off"}:
+        return False
+    return default
 
 
 def safe_int(value: str | None, default: int) -> int:

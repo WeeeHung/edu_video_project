@@ -1176,7 +1176,7 @@ def build_topics() -> dict:
         TECH_CONCEPTS,
         "tech_concept",
         "tech",
-        "Explain what {title} is, how it works, why it spread, and where it quietly affects daily life.",
+        "Explain the history of {title}, who invented it or contributed major breakthroughs, how it works, why it spread, and where it quietly affects daily life.",
     )
 
     return {

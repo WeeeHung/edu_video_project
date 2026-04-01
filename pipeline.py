@@ -10,27 +10,36 @@ import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional
 
 from dotenv import load_dotenv
 from openai import OpenAI
 
-from prompts import build_image_prompt, build_research_prompt, build_scene_prompt, build_script_prompt, build_tts_instructions
-from timing import build_srt, build_timeline, ensure_caption_chunks, ffprobe_duration
+from prompts import (
+    DIGITAL_PAINTING_STYLE,
+    build_image_prompt,
+    build_research_prompt,
+    build_scene_prompt,
+    build_script_prompt,
+    build_tts_instructions,
+)
+from timing import build_ass, build_srt, build_timeline, ensure_caption_chunks, extract_tokens, ffprobe_duration
 from utils import (
     approx_tokens,
     collect_existing_scene_images,
     ensure_dir,
-    flatten_script_for_tts,
+    flatten_scene_narrations,
     format_script_txt,
     load_json,
     maybe_float,
     parse_json_response,
     retry_call,
+    safe_bool,
     safe_float,
     safe_int,
     save_json,
     save_text,
+    topic_output_dir_name,
     utc_timestamp,
 )
 
@@ -60,9 +69,11 @@ class PipelineConfig:
     image_stage_limit: int
     audio_stage_limit: int
     max_retries: int
+    transcription_retries: int
     retry_base_delay: float
     min_scenes: int
     max_scenes: int
+    research_use_web_search: bool
     est_image_cost_usd_per_image: Optional[float]
     est_tts_cost_usd_per_1k_chars: Optional[float]
 
@@ -86,11 +97,13 @@ class PipelineConfig:
             topic_workers=safe_int(os.getenv("EDU_TOPIC_WORKERS"), 8),
             text_stage_limit=safe_int(os.getenv("EDU_TEXT_STAGE_LIMIT"), 8),
             image_stage_limit=safe_int(os.getenv("EDU_IMAGE_STAGE_LIMIT"), 3),
-            audio_stage_limit=safe_int(os.getenv("EDU_AUDIO_STAGE_LIMIT"), 4),
+            audio_stage_limit=safe_int(os.getenv("EDU_AUDIO_STAGE_LIMIT"), 1),
             max_retries=safe_int(os.getenv("EDU_MAX_RETRIES"), 4),
+            transcription_retries=safe_int(os.getenv("EDU_TRANSCRIPTION_RETRIES"), 5),
             retry_base_delay=safe_float(os.getenv("EDU_RETRY_BASE_DELAY"), 2.0),
             min_scenes=safe_int(os.getenv("EDU_DEFAULT_SCENE_MIN"), 4),
             max_scenes=safe_int(os.getenv("EDU_DEFAULT_SCENE_MAX"), 6),
+            research_use_web_search=safe_bool(os.getenv("EDU_RESEARCH_USE_WEB_SEARCH"), True),
             est_image_cost_usd_per_image=maybe_float(os.getenv("EDU_EST_IMAGE_COST_USD_PER_IMAGE")),
             est_tts_cost_usd_per_1k_chars=maybe_float(os.getenv("EDU_EST_TTS_COST_USD_PER_1K_CHARS")),
         )
@@ -103,6 +116,7 @@ class EduVideoPipeline:
         self.text_stage_sem = threading.BoundedSemaphore(config.text_stage_limit)
         self.image_stage_sem = threading.BoundedSemaphore(config.image_stage_limit)
         self.audio_stage_sem = threading.BoundedSemaphore(config.audio_stage_limit)
+        self.speech_stage_lock = threading.Lock()
         self.stats_lock = threading.Lock()
         self.stats: Dict[str, Any] = {
             "topics_total": 0,
@@ -192,8 +206,7 @@ class EduVideoPipeline:
         return self.generate_topic_assets(topics[0], resume=resume, force=force)
 
     def generate_topic_assets(self, topic: Dict[str, Any], *, resume: bool, force: bool) -> Dict[str, Any]:
-        topic_slug = topic["slug"]
-        topic_dir = ensure_dir(self.config.output_dir / topic_slug)
+        topic_dir = self._resolve_topic_dir(topic)
         metadata_path = topic_dir / "metadata.json"
         research_path = topic_dir / "research.json"
         script_payload_path = topic_dir / "script_payload.json"
@@ -203,6 +216,7 @@ class EduVideoPipeline:
         transcript_path = topic_dir / "transcript_verbose.json"
         timing_manifest_path = topic_dir / "timing_manifest.json"
         captions_path = topic_dir / "captions.srt"
+        ass_captions_path = topic_dir / "captions.ass"
 
         metadata = self._load_or_initialize_metadata(topic, metadata_path)
         metadata["run"]["updated_at"] = utc_timestamp()
@@ -233,9 +247,9 @@ class EduVideoPipeline:
                 topic, script_payload, metadata, metadata_path, scene_manifest_path, resume, force
             )
             self._maybe_generate_images(topic_dir, scene_payload, metadata, metadata_path, resume, force)
-            self._maybe_generate_audio(script_payload, metadata, metadata_path, audio_path, resume, force)
+            self._maybe_generate_audio(scene_payload, metadata, metadata_path, audio_path, resume, force)
             transcript_payload = self._maybe_generate_transcription(
-                script_payload,
+                scene_payload,
                 metadata,
                 metadata_path,
                 audio_path,
@@ -250,6 +264,7 @@ class EduVideoPipeline:
                 audio_path,
                 timing_manifest_path,
                 captions_path,
+                ass_captions_path,
                 transcript_payload,
             )
             self._run_qa(topic_dir, scene_payload, metadata, metadata_path, audio_path)
@@ -267,6 +282,16 @@ class EduVideoPipeline:
             metadata["run"]["last_error"] = str(exc)
             save_json(metadata_path, metadata)
             raise
+
+    def _resolve_topic_dir(self, topic: Dict[str, Any]) -> Path:
+        preferred_dir = self.config.output_dir / topic_output_dir_name(str(topic["id"]), str(topic["slug"]))
+        legacy_dir = self.config.output_dir / str(topic["slug"])
+        if preferred_dir.exists():
+            return ensure_dir(preferred_dir)
+        if legacy_dir.exists():
+            legacy_dir.rename(preferred_dir)
+            return ensure_dir(preferred_dir)
+        return ensure_dir(preferred_dir)
 
     def _load_or_initialize_metadata(self, topic: Dict[str, Any], metadata_path: Path) -> Dict[str, Any]:
         if metadata_path.exists():
@@ -314,8 +339,11 @@ class EduVideoPipeline:
             return load_json(research_path)
 
         prompt = build_research_prompt(topic)
-        response = self._text_completion(prompt, operation_name=f"research:{topic['id']}")
-        payload = parse_json_response(self._response_text(response))
+        payload, response = self._json_completion(prompt, operation_name=f"research:{topic['id']}", use_research=True)
+        payload["sources"] = self._merge_research_sources(
+            payload.get("sources"),
+            self._extract_url_citations(response),
+        )
         save_json(research_path, payload)
         metadata["status"]["research"] = "complete"
         metadata["artifacts"]["research_path"] = str(research_path)
@@ -335,12 +363,21 @@ class EduVideoPipeline:
         force: bool,
     ) -> Dict[str, Any]:
         if resume and not force and script_payload_path.exists() and metadata["status"]["script"] == "complete":
-            return load_json(script_payload_path)
+            payload = load_json(script_payload_path)
+            try:
+                self._validate_script_payload(payload)
+            except (KeyError, TypeError, ValueError):
+                pass
+            else:
+                save_text(script_txt_path, format_script_txt(payload))
+                return payload
 
         prompt = build_script_prompt(topic, research_payload)
-        response = self._text_completion(prompt, operation_name=f"script:{topic['id']}")
-        payload = parse_json_response(self._response_text(response))
-        self._validate_script_payload(payload)
+        payload, response = self._json_completion(
+            prompt,
+            operation_name=f"script:{topic['id']}",
+            validator=self._validate_script_payload,
+        )
         save_json(script_payload_path, payload)
         save_text(script_txt_path, format_script_txt(payload))
         metadata["status"]["script"] = "complete"
@@ -367,9 +404,11 @@ class EduVideoPipeline:
             return payload
 
         prompt = build_scene_prompt(topic, script_payload, self.config.min_scenes, self.config.max_scenes)
-        response = self._text_completion(prompt, operation_name=f"scene_plan:{topic['id']}")
-        payload = parse_json_response(self._response_text(response))
-        self._validate_scene_payload(payload)
+        payload, response = self._json_completion(
+            prompt,
+            operation_name=f"scene_plan:{topic['id']}",
+            validator=self._validate_scene_payload,
+        )
         payload = self._finalize_scene_payload(payload)
         save_json(scene_manifest_path, payload)
         metadata["status"]["scene_plan"] = "complete"
@@ -380,6 +419,7 @@ class EduVideoPipeline:
 
     @staticmethod
     def _finalize_scene_payload(payload: Dict[str, Any]) -> Dict[str, Any]:
+        payload.setdefault("style_preamble", DIGITAL_PAINTING_STYLE)
         for index, scene in enumerate(payload["scenes"], start=1):
             scene["scene_number"] = index
             scene["filename"] = f"scene_{index:02d}.png"
@@ -419,7 +459,7 @@ class EduVideoPipeline:
 
     def _maybe_generate_audio(
         self,
-        script_payload: Dict[str, Any],
+        scene_payload: Dict[str, Any],
         metadata: Dict[str, Any],
         metadata_path: Path,
         audio_path: Path,
@@ -429,7 +469,7 @@ class EduVideoPipeline:
         if resume and not force and audio_path.exists() and metadata["status"]["audio"] == "complete":
             return
 
-        narration = flatten_script_for_tts(script_payload)
+        narration = flatten_scene_narrations(scene_payload)
         self._audio_generation(narration, audio_path, operation_name=f"audio:{metadata['topic']['id']}")
         metadata["status"]["audio"] = "complete"
         metadata["artifacts"]["audio_path"] = str(audio_path)
@@ -477,7 +517,7 @@ class EduVideoPipeline:
 
     def _maybe_generate_transcription(
         self,
-        script_payload: Dict[str, Any],
+        scene_payload: Dict[str, Any],
         metadata: Dict[str, Any],
         metadata_path: Path,
         audio_path: Path,
@@ -486,24 +526,44 @@ class EduVideoPipeline:
         force: bool,
     ) -> Dict[str, Any]:
         if resume and not force and transcript_path.exists() and metadata["status"]["transcription"] == "complete":
-            return load_json(transcript_path)
+            cached_payload = load_json(transcript_path)
+            if self._has_word_timestamps(cached_payload):
+                return cached_payload
 
-        narration = flatten_script_for_tts(script_payload)
-        with audio_path.open("rb") as audio_file:
-            response = self.client.audio.transcriptions.create(
-                file=audio_file,
-                model=self.config.transcription_model,
-                language="en",
-                prompt=narration,
-                response_format="verbose_json",
-                timestamp_granularities=["word", "segment"],
-                temperature=0,
-            )
+        narration = flatten_scene_narrations(scene_payload)
+        def operation() -> Dict[str, Any]:
+            with self.speech_stage_lock:
+                with self.audio_stage_sem:
+                    client = OpenAI()
+                    with audio_path.open("rb") as audio_file:
+                        response = client.audio.transcriptions.create(
+                            file=audio_file,
+                            model=self.config.transcription_model,
+                            language="en",
+                            prompt=narration,
+                            response_format="verbose_json",
+                            timestamp_granularities=["word", "segment"],
+                            temperature=0,
+                        )
 
-        if hasattr(response, "model_dump"):
-            payload = response.model_dump(mode="json")
-        else:
-            payload = json.loads(str(response))
+            if hasattr(response, "model_dump"):
+                payload = response.model_dump(mode="json")
+            else:
+                payload = json.loads(str(response))
+
+            if not self._has_word_timestamps(payload):
+                raise ValueError(
+                    f"Transcription model `{self.config.transcription_model}` did not return word timestamps. "
+                    "Configure EDU_TRANSCRIPTION_MODEL to a verbose_json-compatible OpenAI STT model with word timestamps."
+                )
+            return payload
+
+        payload = retry_call(
+            operation,
+            retries=self.config.transcription_retries,
+            base_delay=self.config.retry_base_delay,
+            operation_name=f"transcription:{metadata['topic']['id']}",
+        )
 
         save_json(transcript_path, payload)
         metadata["status"]["transcription"] = "complete"
@@ -519,6 +579,7 @@ class EduVideoPipeline:
         audio_path: Path,
         timing_manifest_path: Path,
         captions_path: Path,
+        ass_captions_path: Path,
         transcript_payload: Optional[Dict[str, Any]],
     ) -> None:
         if not audio_path.exists():
@@ -526,11 +587,17 @@ class EduVideoPipeline:
 
         audio_duration = ffprobe_duration(audio_path)
         timeline = build_timeline(scene_payload, audio_duration, transcript_payload=transcript_payload)
+        if transcript_payload and timeline.get("alignment_source") != "transcript_locked":
+            raise ValueError(
+                "Transcript-locked caption timing could not be created from transcript words."
+            )
         save_json(timing_manifest_path, timeline)
         save_text(captions_path, build_srt(timeline["captions"]))
+        save_text(ass_captions_path, build_ass(timeline["captions"]))
         metadata["status"]["timing"] = "complete"
         metadata["artifacts"]["timing_manifest_path"] = str(timing_manifest_path)
         metadata["artifacts"]["captions_path"] = str(captions_path)
+        metadata["artifacts"]["ass_captions_path"] = str(ass_captions_path)
         save_json(metadata_path, metadata)
 
     def _text_completion(self, prompt: str, *, operation_name: str) -> Any:
@@ -539,7 +606,34 @@ class EduVideoPipeline:
                 return self.client.responses.create(
                     model=self.config.script_model,
                     input=prompt,
+                    text={"format": {"type": "json_object"}},
                 )
+
+        return retry_call(
+            operation,
+            retries=self.config.max_retries,
+            base_delay=self.config.retry_base_delay,
+            operation_name=operation_name,
+        )
+
+    def _research_completion(self, prompt: str, *, operation_name: str) -> Any:
+        def operation() -> Any:
+            with self.text_stage_sem:
+                # Web search and JSON text format cannot be combined on the Responses API
+                # (400: "Web Search cannot be used with JSON mode."). Prompt still asks for
+                # JSON-only; _json_completion parses it with parse_json_response.
+                request_kwargs: Dict[str, Any] = {
+                    "model": self.config.script_model,
+                    "input": prompt,
+                }
+                if self.config.research_use_web_search:
+                    request_kwargs["tools"] = [{"type": "web_search"}]
+                    # gpt-5.x may default to JSON output when `text` is omitted; that
+                    # conflicts with web search (400: "Web Search cannot be used with JSON mode").
+                    request_kwargs["text"] = {"format": {"type": "text"}}
+                else:
+                    request_kwargs["text"] = {"format": {"type": "json_object"}}
+                return self.client.responses.create(**request_kwargs)
 
         return retry_call(
             operation,
@@ -570,16 +664,42 @@ class EduVideoPipeline:
             operation_name=operation_name,
         )
 
+    def _json_completion(
+        self,
+        prompt: str,
+        *,
+        operation_name: str,
+        validator: Optional[Callable[[Dict[str, Any]], None]] = None,
+        use_research: bool = False,
+    ) -> tuple[Dict[str, Any], Any]:
+        completion = self._research_completion if use_research else self._text_completion
+
+        def operation() -> tuple[Dict[str, Any], Any]:
+            response = completion(prompt, operation_name=operation_name)
+            payload = parse_json_response(self._response_text(response))
+            if validator is not None:
+                validator(payload)
+            return payload, response
+
+        return retry_call(
+            operation,
+            retries=self.config.max_retries,
+            base_delay=self.config.retry_base_delay,
+            operation_name=operation_name,
+        )
+
     def _audio_generation(self, narration: str, audio_path: Path, *, operation_name: str) -> None:
         def operation() -> None:
-            with self.audio_stage_sem:
-                with self.client.audio.speech.with_streaming_response.create(
-                    model=self.config.tts_model,
-                    voice=self.config.tts_voice,
-                    input=narration,
-                    instructions=build_tts_instructions(),
-                ) as response:
-                    response.stream_to_file(audio_path)
+            with self.speech_stage_lock:
+                with self.audio_stage_sem:
+                    client = OpenAI()
+                    with client.audio.speech.with_streaming_response.create(
+                        model=self.config.tts_model,
+                        voice=self.config.tts_voice,
+                        input=narration,
+                        instructions=build_tts_instructions(),
+                    ) as response:
+                        response.stream_to_file(audio_path)
 
         retry_call(
             operation,
@@ -593,6 +713,68 @@ class EduVideoPipeline:
         if output_text:
             return output_text
         return str(response)
+
+    def _response_json(self, response: Any) -> Dict[str, Any]:
+        if hasattr(response, "model_dump"):
+            return response.model_dump(mode="json")
+        if isinstance(response, dict):
+            return response
+        raise TypeError("Unsupported response type for JSON extraction.")
+
+    def _extract_url_citations(self, response: Any) -> List[Dict[str, str]]:
+        response_payload = self._response_json(response)
+        citations: List[Dict[str, str]] = []
+        seen_urls: set[str] = set()
+        for output_item in response_payload.get("output", []):
+            for content_item in output_item.get("content", []):
+                for annotation in content_item.get("annotations", []):
+                    if annotation.get("type") != "url_citation":
+                        continue
+                    url = str(annotation.get("url", "")).strip()
+                    if not url or url in seen_urls:
+                        continue
+                    seen_urls.add(url)
+                    citations.append(
+                        {
+                            "title": str(annotation.get("title", "")).strip() or url,
+                            "url": url,
+                        }
+                    )
+        return citations
+
+    @staticmethod
+    def _merge_research_sources(
+        payload_sources: Any,
+        citation_sources: List[Dict[str, str]],
+    ) -> List[Dict[str, str]]:
+        merged_sources: List[Dict[str, str]] = []
+        seen_urls: set[str] = set()
+        if isinstance(payload_sources, list):
+            for source in payload_sources:
+                if not isinstance(source, dict):
+                    continue
+                url = str(source.get("url", "")).strip()
+                if not url or url in seen_urls:
+                    continue
+                seen_urls.add(url)
+                merged_sources.append(
+                    {
+                        "title": str(source.get("title", "")).strip() or url,
+                        "url": url,
+                    }
+                )
+        for source in citation_sources:
+            url = source["url"]
+            if url in seen_urls:
+                continue
+            seen_urls.add(url)
+            merged_sources.append(source)
+        return merged_sources
+
+    @staticmethod
+    def _has_word_timestamps(payload: Dict[str, Any]) -> bool:
+        words = payload.get("words")
+        return isinstance(words, list) and bool(words)
 
     def _capture_text_usage(self, metadata: Dict[str, Any], response: Any, *, stage_name: str) -> None:
         usage = getattr(response, "usage", None)
@@ -644,16 +826,18 @@ class EduVideoPipeline:
     @staticmethod
     def _validate_script_payload(payload: Dict[str, Any]) -> None:
         script = payload["script"]
-        required_keys = {"hook", "explanation", "five_whys_analysis", "insight_takeaway"}
+        required_keys = {"hook", "main_point", "explanation", "insight_takeaway"}
         missing = required_keys.difference(script)
         if missing:
             raise ValueError(f"Script payload missing keys: {sorted(missing)}")
-        if len(script["five_whys_analysis"]) != 5:
-            raise ValueError("Script payload must contain exactly 5 why bullets.")
+        for key in required_keys:
+            value = script[key]
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"Script field `{key}` must be a non-empty string.")
 
     def _validate_scene_payload(self, payload: Dict[str, Any]) -> None:
-        if "scenes" not in payload or "style_preamble" not in payload:
-            raise ValueError("Scene payload missing `style_preamble` or `scenes`.")
+        if "scenes" not in payload:
+            raise ValueError("Scene payload missing `scenes`.")
         scene_count = len(payload["scenes"])
         if scene_count < self.config.min_scenes or scene_count > self.config.max_scenes:
             raise ValueError(
